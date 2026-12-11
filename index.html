@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Giulio Zingrillo</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261211-opening">
+  <link rel="stylesheet" href="styles.css?v=20261211-image-ready">
+  <noscript><style>#rome-drawing { opacity: 1 !important; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -23,9 +24,9 @@
       <a href="https://scholar.google.com/citations?user=P-XuWfkAAAAJ">Google Scholar</a>
       <a href="assets/giulio-zingrillo-cv.pdf">CV</a>
     </nav>
-    <figure class="home-illustration" id="rome">
+    <figure class="home-illustration" id="rome" data-animation-state="loading">
       <div class="drawing-stage">
-        <img id="rome-drawing" src="assets/via-santa-maria-ausiliatrice-color.png" alt="A colour pointillist view inspired by 1960s Via di Santa Maria Ausiliatrice in Rome: warm-toned apartment buildings, balconies, trees and pavements lead towards the basilica at the end of the street." width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async">
+        <img id="rome-drawing" style="opacity:0" src="assets/via-santa-maria-ausiliatrice-color.png" alt="A colour pointillist view inspired by 1960s Via di Santa Maria Ausiliatrice in Rome: warm-toned apartment buildings, balconies, trees and pavements lead towards the basilica at the end of the street." width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async">
         <canvas id="rome-particles" aria-hidden="true" hidden></canvas>
       </div>
       <figcaption><span>Via di Santa Maria Ausiliatrice in the 1960s, the neighbourhood in Rome I’m from.</span></figcaption>
@@ -149,6 +150,6 @@
   </main>
   <footer><a href="mailto:gzingrillo@ethz.ch">gzingrillo@ethz.ch</a><span>Updated December 2026</span></footer>
 </div>
-  <script src="drawing.js?v=20261211-opening" defer></script>
+  <script src="drawing.js?v=20261211-image-ready" defer></script>
 </body>
 </html>

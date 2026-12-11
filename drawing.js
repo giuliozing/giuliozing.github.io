@@ -4,17 +4,26 @@
   const canvas = document.getElementById('rome-particles');
   const figure = document.getElementById('rome');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!image || !canvas || !figure || !window.IntersectionObserver || reduceMotion.matches) return;
-  const context = canvas.getContext('2d');
-  if (!context) return;
+  if (!image || !figure) return;
+  const context = canvas ? canvas.getContext('2d') : null;
   const stage = figure.querySelector('.drawing-stage');
-  if (!stage) return;
   let points = [];
   let frame = 0;
   let running = false;
   let ready = false;
   let hasPlayed = false;
   let startTimer;
+
+  function revealStaticImage() {
+    clearTimeout(startTimer);
+    cancelAnimationFrame(frame);
+    running = false;
+    hasPlayed = true;
+    figure.classList.remove('is-drawing');
+    if (canvas) canvas.hidden = true;
+    image.style.opacity = '1';
+    figure.dataset.animationState = 'static';
+  }
 
   function isVisible() {
     const rect = stage.getBoundingClientRect();
@@ -36,7 +45,7 @@
     running = false;
     figure.classList.remove('is-drawing');
     canvas.hidden = true;
-
+    image.style.opacity = hasPlayed ? '1' : '0';
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
@@ -46,7 +55,8 @@
     hasPlayed = true;
     running = true;
     figure.dataset.animationState = 'playing';
-
+    image.style.opacity = '0';
+    context.clearRect(0, 0, canvas.width, canvas.height);
     canvas.hidden = false;
     figure.classList.add('is-drawing');
     let start;
@@ -82,14 +92,20 @@
       }
       if (!image.naturalWidth) return;
       await image.decode();
-      if (reduceMotion.matches) return;
+      if (reduceMotion.matches || !context || !stage || !window.IntersectionObserver) {
+        revealStaticImage();
+        return;
+      }
       canvas.width = 900;
       canvas.height = Math.round(canvas.width * image.naturalHeight / image.naturalWidth);
       const sample = document.createElement('canvas');
       sample.width = canvas.width;
       sample.height = canvas.height;
       const sampleContext = sample.getContext('2d', { willReadFrequently: true });
-      if (!sampleContext) return;
+      if (!sampleContext) {
+        revealStaticImage();
+        return;
+      }
       sampleContext.drawImage(image, 0, 0, sample.width, sample.height);
       const data = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
       for (let y = 0; y < sample.height; y += 4) {
@@ -123,11 +139,8 @@
       observer.observe(stage);
       reduceMotion.addEventListener('change', () => {
         if (reduceMotion.matches) {
-          clearTimeout(startTimer);
-          finish();
-
+          revealStaticImage();
         } else {
-
           queueAutomaticPlay();
         }
       });
@@ -138,8 +151,8 @@
         } else queueAutomaticPlay();
       });
     } catch {
-      // The static illustration remains available if decoding or sampling fails.
-      finish();
+      // Reveal a fallback only after the complete image has downloaded.
+      if (image.complete && image.naturalWidth) revealStaticImage();
     }
   }
   prepare();

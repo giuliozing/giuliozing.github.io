@@ -18,14 +18,14 @@ p { margin: 0 0 13px; }
 .page { width: min(100%, 840px); margin: 0 auto; padding: 44px 36px 25px; }
 .skip { position: absolute; top: -100px; left: 16px; background: #fff; padding: 8px 12px; }
 .skip:focus { top: 12px; }
-.masthead { padding-bottom: 33px; border-bottom: 1px solid var(--line); }
+.masthead { padding-bottom: 0; }
 h1 { margin: 0 0 8px; font: 400 clamp(48px, 7.4vw, 76px)/1.07 "Times New Roman", Times, serif; letter-spacing: -2.8px; }
 .affiliation { color: var(--muted); font-size: 16px; margin: 15px 0; }
-.profile-links { display: flex; flex-wrap: wrap; gap: 7px 25px; font-size: 15px; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 7px 25px; font-size: 15px; padding-bottom: 23px; border-bottom: 1px solid var(--line); }
 .profile-links a { text-decoration: none; }
 .profile-links a:hover { text-decoration: underline; }
 section { margin-top: 37px; }
-.intro { margin-top: 29px; font-size: 18px; line-height: 1.65; }
+.intro { margin-top: 25px; font-size: 18px; line-height: 1.65; }
 .intro p + p { margin-top: 14px; }
 h2 { font: 400 28px/1.25 "Times New Roman", Times, serif; letter-spacing: -.35px; margin: 0 0 15px; }
 h3 { font-size: 16px; line-height: 1.5; margin: 0; font-weight: 600; }
@@ -74,18 +74,15 @@ summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .code-list p { font-size: 15px; color: var(--muted); margin: 3px 0 0; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); margin-top: 42px; padding-top: 18px; font-size: 13px; color: var(--muted); }
 footer a { color: var(--muted); }
-.home-illustration { width: min(100%, 360px); margin: 14px 0 19px; }
+.home-illustration { position: relative; left: 50%; transform: translateX(-50%); width: min(1100px, calc(100vw - 48px), max(480px, calc(150svh - 540px))); margin: 18px 0 0; }
 .drawing-stage { position: relative; width: 100%; aspect-ratio: 3 / 2; }
 .drawing-stage img { display: block; width: 100%; height: auto; transition: opacity .3s ease; }
 .drawing-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .is-drawing .drawing-stage img { opacity: 0; }
-.home-illustration figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-#replay-drawing { border: 0; background: none; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-#replay-drawing:disabled { cursor: default; color: var(--muted); }
+.home-illustration figcaption { margin-top: 7px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 600px) {
   .page { padding: 28px 23px 23px; }
   h1 { font-size: clamp(43px, 10vw, 60px); letter-spacing: -1.7px; }
-  .masthead { padding-bottom: 25px; }
   .profile-links { gap: 8px 20px; }
   section { margin-top: 31px; }
   .intro { font-size: 17px; }
@@ -97,7 +94,7 @@ footer a { color: var(--muted); }
   .paper-figure figcaption { display: none; }
   .paper-details { grid-row: 1; }
   .paper-meta, .authors { font-size: 14px; }
-  .home-illustration { width: min(100%, 300px); }
+  .home-illustration { width: 100%; left: auto; transform: none; margin-top: 20px; }
   .news-scroll { max-height: 310px; padding-right: 9px; }
   .research-timeline > div { grid-template-columns: 1fr; gap: 3px; }
   .scroll-hint { font-size: 13px; }
@@ -111,7 +108,7 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drawing-stage img { opacity: 1 !important; transition: none; }
-  .drawing-stage canvas, #replay-drawing { display: none !important; }
+  .drawing-stage canvas { display: none !important; }
 }
 @media print {
   body { font-size: 10pt; }
@@ -123,9 +120,9 @@ footer a { color: var(--muted); }
   .news-list li, .paper-card, .code-list li { break-inside: avoid; }
   .paper-card { grid-template-columns: 120px minmax(0, 1fr); }
   .skip { display: none; }
-  .home-illustration { break-inside: avoid; }
+  .home-illustration { break-inside: avoid; width: 100%; left: auto; transform: none; }
   .drawing-stage img { opacity: 1 !important; }
-  .drawing-stage canvas, #replay-drawing { display: none !important; }
+  .drawing-stage canvas { display: none !important; }
   .news-scroll { max-height: none; overflow: visible; padding: 0; }
   @page { margin: 18mm; }
 }

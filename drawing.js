@@ -2,10 +2,9 @@
   'use strict';
   const image = document.getElementById('rome-drawing');
   const canvas = document.getElementById('rome-particles');
-  const replay = document.getElementById('replay-drawing');
   const figure = document.getElementById('rome');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!image || !canvas || !replay || !figure || !window.IntersectionObserver || reduceMotion.matches) return;
+  if (!image || !canvas || !figure || !window.IntersectionObserver || reduceMotion.matches) return;
   const context = canvas.getContext('2d');
   if (!context) return;
   const stage = figure.querySelector('.drawing-stage');
@@ -37,7 +36,7 @@
     running = false;
     figure.classList.remove('is-drawing');
     canvas.hidden = true;
-    replay.disabled = false;
+
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
@@ -47,7 +46,7 @@
     hasPlayed = true;
     running = true;
     figure.dataset.animationState = 'playing';
-    replay.disabled = true;
+
     canvas.hidden = false;
     figure.classList.add('is-drawing');
     let start;
@@ -112,8 +111,7 @@
       }
       ready = true;
       figure.dataset.animationState = 'ready';
-      replay.hidden = false;
-      replay.addEventListener('click', play);
+
       const observer = new IntersectionObserver((entries) => {
         const visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .65);
         if (visible) queueAutomaticPlay();
@@ -127,9 +125,9 @@
         if (reduceMotion.matches) {
           clearTimeout(startTimer);
           finish();
-          replay.hidden = true;
+
         } else {
-          replay.hidden = false;
+
           queueAutomaticPlay();
         }
       });

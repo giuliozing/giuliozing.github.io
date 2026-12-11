@@ -42,11 +42,11 @@
 
 `assets/via-santa-maria-ausiliatrice-color.png` raffigura una reinterpretazione
 puntinista a colori di Via di Santa Maria Ausiliatrice, con i palazzi ai lati e
-la basilica in fondo. La veduta è compatta e subito sotto il nome. La didascalia indica gli anni Sessanta e il quartiere di Roma di provenienza. Il riferimento non compare più nella pagina.
+la basilica in fondo. La veduta è ampia e centrata, dopo il nome, l’affiliazione e tutti i link. Le dimensioni si adattano all’altezza della finestra su desktop, lasciando spazio alle prime righe della bio. La didascalia indica gli anni Sessanta e il quartiere di Roma di provenienza. Il riferimento non compare più nella pagina.
 
 Il riferimento storico è catalogato da Roma Sparita come anni Cinquanta/Sessanta:
 https://www.romasparita.eu/foto-roma-sparita/1768/via-di-santa-maria-ausiliatrice.
 Il disegno mantiene la prospettiva generale, reinterpretandola in luce diurna
 e a colori; non costituisce una ricostruzione documentaria esatta.
 
-L’animazione dura 1,5 secondi e parte dopo 200 ms con almeno il 65% della veduta effettivamente visibile e la scheda attiva. Se viene interrotta uscendo dalla vista o passando a un’altra scheda, si ripropone al ritorno. Include replay, alternativa statica e rispetto del movimento ridotto.
+L’animazione dura 1,5 secondi e parte dopo 200 ms con almeno il 65% della veduta effettivamente visibile e la scheda attiva. Se viene interrotta uscendo dalla vista o passando a un’altra scheda, si ripropone al ritorno. Include alternativa statica e rispetto del movimento ridotto. Il comando replay è stato rimosso.

@@ -51,6 +51,13 @@
 
   async function prepare() {
     try {
+      if (!image.complete) {
+        await new Promise((resolve, reject) => {
+          image.addEventListener('load', resolve, { once: true });
+          image.addEventListener('error', reject, { once: true });
+        });
+      }
+      if (!image.naturalWidth) return;
       await image.decode();
       if (reduceMotion.matches) return;
       canvas.width = 900;

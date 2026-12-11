@@ -3,253 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Giulio Zingrillo — MSc Computer Science at ETH Zürich. Research on the security and reliability of AI agents.">
+  <meta name="description" content="Giulio Zingrillo — MSc student at ETH Zürich researching the security and reliability of AI agents.">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <title>Giulio Zingrillo</title>
-  <meta name="theme-color" content="#142f2b">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23142f2b%22%2F%3E%3Cpath%20d%3D%22M12%2033C18%2013%2025%2013%2032%2032C39%2051%2046%2051%2052%2031%22%20fill%3D%22none%22%20stroke%3D%22%23e8eee0%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400&amp;display=swap" rel="stylesheet">
-  <style>
-:root { --paper: #f8f7f3; --ink: #202e2a; --muted: #626b65; --line: #d8ddd5; --link: #2a6056; }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 25px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.58 'Source Sans 3', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: #142f28; text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.page { max-width: 850px; margin: 0 auto; padding: 64px 32px 25px; opacity: 1; transition: opacity .45s ease, transform .45s ease; }
-.is-entering .page { opacity: 0; transform: translateY(6px); }
-.skip { position: absolute; left: 16px; top: -80px; padding: 8px 16px; z-index: 40; background: var(--paper); }
-.skip:focus { top: 12px; }
-header { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.identity { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
-.portrait { display: block; flex: 0 0 auto; width: 128px; height: 145px; object-fit: cover; object-position: 50% 35%; border-radius: 3px; background: #e5e7e1; }
-h1 { margin: 0 0 11px; font: 400 clamp(36px, 5.5vw, 50px)/1.1 Arial, Helvetica, sans-serif; letter-spacing: -1.4px; }
-.subtitle { max-width: 450px; color: var(--muted); margin: 0 0 15px; font-size: 16px; }
-.links, nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.links { font-size: 15px; }
-nav { margin-top: 27px; font-size: 14px; gap: 8px 24px; }
-nav a { color: var(--muted); text-decoration: none; }
-nav a:hover { color: var(--ink); text-decoration: underline; }
-section { padding-top: 30px; }
-h2 { font: 400 27px/1.3 'Source Serif 4', Georgia, serif; letter-spacing: -.5px; margin: 0 0 19px; }
-p { margin: 0 0 12px; }
-.intro { max-width: 730px; font-size: 18px; line-height: 1.6; }
-.intro p:last-child { font-size: 16px; color: var(--muted); }
-.timeline { margin: 0; }
-.experience { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; margin-bottom: 19px; }
-.experience dt { padding-top: 3px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.experience dd { margin: 0; }
-h3 { font-size: 17px; line-height: 1.4; font-weight: 600; margin: 0; }
-.role { display: block; font-size: 14px; color: var(--muted); margin: 2px 0 3px; }
-.experience p { font-size: 16px; margin: 0; }
-.experience .education-note { margin-top: 7px; color: var(--muted); font-size: 15px; }
-.education-note strong { color: var(--ink); font-weight: 600; }
-.publications { margin: 0; padding-left: 21px; }
-.publications li { padding-left: 4px; margin-bottom: 17px; }
-.publications li::marker { color: var(--muted); font-size: 13px; }
-.paper-title { font-size: 17px; font-weight: 600; line-height: 1.45; }
-.paper-meta, .authors { color: var(--muted); font-size: 14px; margin-top: 3px; }
-.paper-meta a { margin-left: 8px; }
-.code-list { list-style: none; padding: 0; margin: 0; }
-.code-list li { margin-bottom: 11px; font-size: 16px; }
-.code-list p { color: var(--muted); font-size: 14px; margin: 1px 0 0; }
-.notes { font-size: 15px; }
-.notes p { margin-bottom: 9px; }
-.languages h3 { margin-bottom: 4px; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 17px; font-size: 13px; color: var(--muted); }
-.opening { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #142f2b; color: #f2f0e8; opacity: 1; transition: opacity .4s ease; }
-.opening.is-leaving { opacity: 0; pointer-events: none; }
-.opening-center { position: relative; width: min(800px, 100%); padding: 0 30px; text-align: center; }
-.opening-name { position: relative; display: inline-block; z-index: 1; font: 400 clamp(28px, 5vw, 40px)/1.2 Arial, Helvetica, sans-serif; letter-spacing: -.7px; margin: 0; }
-.opening svg { position: absolute; left: 50%; top: 50%; display: block; width: min(850px, 100vw); height: 220px; transform: translate(-50%, -50%); overflow: visible; opacity: .18; }
-.wave-line { fill: none; stroke: #b9d5c4; stroke-width: 1.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.wave-line:nth-child(2) { stroke: #70a99a; opacity: .6; }
-.wave-line:nth-child(3) { stroke: #d7dfc9; opacity: .3; }
-.opening button { position: absolute; right: 28px; bottom: 24px; padding: 8px; border: 0; background: transparent; color: #c8d5cb; font: 14px 'Source Sans 3', sans-serif; cursor: pointer; }
-@media (max-width: 560px) {
-  .page { padding: 32px 22px 22px; }
-  .identity { gap: 15px; align-items: flex-start; }
-  h1 { font-size: 35px; letter-spacing: -1px; }
-  .portrait { width: 86px; height: 105px; }
-  .subtitle { font-size: 14px; max-width: 245px; }
-  .links { gap: 8px 17px; font-size: 14px; }
-  nav { gap: 8px 19px; margin-top: 22px; }
-  .experience { grid-template-columns: 1fr; gap: 2px; margin-bottom: 21px; }
-  .experience dt { font-size: 12px; }
-  .intro { font-size: 17px; }
-  section { padding-top: 26px; }
-  h2 { font-size: 25px; }
-}
-@media (max-width: 360px) {
-  .identity { flex-wrap: wrap-reverse; }
-  .portrait { width: 78px; height: 88px; }
-  h1 { font-size: 36px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .opening { display: none !important; }
-  .page { opacity: 1 !important; transform: none !important; transition: none; }
-}
-@media print {
-  :root { --paper: white; --ink: black; --muted: #444; --line: #ccc; --link: black; }
-  body { font-size: 10pt; }
-  .page { max-width: none; padding: 0; opacity: 1 !important; transform: none !important; }
-  h1 { font-size: 28pt; }
-  h2 { font-size: 16pt; break-after: avoid; }
-  header { padding-bottom: 12px; }
-  .portrait { width: 82px; height: 94px; }
-  nav, .skip, .opening { display: none !important; }
-  section { padding-top: 18px; }
-  .experience, .publications li, .code-list li { break-inside: avoid; }
-  .experience { grid-template-columns: 115px minmax(0, 1fr); margin-bottom: 11px; }
-  .intro, .experience p { font-size: 11pt; }
-  .paper-title, h3 { font-size: 11pt; }
-  a { text-decoration: none; }
-  footer { margin-top: 18px; }
-  @page { margin: 17mm; }
-}
-
-/* The brackets move out from the centre while the name is revealed. */
-.opening-bracket { position: absolute; top: 50%; transform: translateY(-50%); color: #b9d5c4; font-size: 1.15em; line-height: 1; }
-.opening-bracket--left { right: calc(100% + .23em); animation: bracket-left .9s cubic-bezier(.22, 1, .36, 1) .08s both; }
-.opening-bracket--right { left: calc(100% + .23em); animation: bracket-right .9s cubic-bezier(.22, 1, .36, 1) .08s both; }
-.opening-label { display: inline-block; white-space: nowrap; animation: reveal-name .9s cubic-bezier(.22, 1, .36, 1) .14s both; }
-@keyframes bracket-left {
-  from { right: calc(50% + .04em); opacity: .55; }
-  to { right: calc(100% + .23em); opacity: 1; }
-}
-@keyframes bracket-right {
-  from { left: calc(50% + .04em); opacity: .55; }
-  to { left: calc(100% + .23em); opacity: 1; }
-}
-@keyframes reveal-name {
-  from { opacity: 0; filter: blur(4px); clip-path: inset(0 50%); }
-  to { opacity: 1; filter: blur(0); clip-path: inset(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .opening-label, .opening-bracket { animation: none !important; }
-}
-.aside-note { font-size: 14px; font-weight: 400; color: var(--muted); }
-
-
-/* Public papers: figure, short abstract and direct links. */
-.paper-list { display: grid; gap: 22px; }
-.paper-card { display: grid; grid-template-columns: 198px minmax(0, 1fr); gap: 24px; padding: 22px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.35); }
-.paper-figure { margin: 3px 0 0; align-self: start; }
-.paper-figure a { display: grid; place-items: center; min-height: 150px; background: white; border: 1px solid #e4e7e1; border-radius: 3px; padding: 7px; }
-.paper-figure img { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; }
-.paper-figure figcaption { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.4; }
-.paper-details { min-width: 0; }
-.paper-card .paper-meta { margin: 0 0 6px; font-size: 12px; }
-.paper-card .paper-title { font-size: 18px; line-height: 1.35; }
-.paper-title a { color: var(--ink); text-decoration: none; }
-.paper-title a:hover { color: var(--link); text-decoration: underline; }
-.paper-card .authors { font-size: 12px; line-height: 1.5; margin: 7px 0 12px; }
-.abstract-label { color: var(--muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 3px; }
-.paper-abstract { font-size: 14px; line-height: 1.55; margin: 0; }
-.paper-abstract.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.abstract-toggle { display: block; border: 0; background: none; color: var(--link); padding: 4px 0; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.paper-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 13px; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-@media (max-width: 640px) {
-  .paper-card { grid-template-columns: 1fr; gap: 15px; padding: 18px; }
-  .paper-figure a { min-height: 0; height: 175px; }
-  .paper-figure img { height: 100%; max-height: 159px; }
-  .paper-card .paper-title { font-size: 18px; }
-}
-@media print {
-  .paper-card { break-inside: avoid; grid-template-columns: 130px minmax(0,1fr); gap: 15px; padding: 12px; }
-  .paper-abstract.is-clamped { display: block; overflow: visible; }
-  .abstract-toggle { display: none; }
-  .paper-abstract { font-size: 10pt; }
-}
-.paper-statuses { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.paper-statuses li { padding-left: 16px; border-left: 2px solid var(--line); }
-.paper-statuses .paper-title { display: block; font-size: 15px; font-weight: 600; }
-.paper-statuses .paper-meta { display: block; margin: 3px 0 0; }
-  </style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="opening" hidden>
-    <div class="opening-center">
-      <svg viewBox="0 0 800 200" aria-hidden="true" focusable="false">
-        <path class="wave-line" d="M0 100H800"></path>
-        <path class="wave-line" d="M0 100H800"></path>
-        <path class="wave-line" d="M0 100H800"></path>
-      </svg>
-      <p class="opening-name"><span class="opening-bracket opening-bracket--left" aria-hidden="true">(</span><span class="opening-label">Giulio Zingrillo</span><span class="opening-bracket opening-bracket--right" aria-hidden="true">)</span></p>
-    </div>
-    <button type="button">Skip intro</button>
-  </div>
-  <a class="skip" href="#about">Skip to content</a>
-  <div class="page">
-    <header>
-      <div class="identity">
-        <div>
-          <h1>Giulio Zingrillo</h1>
-          <p class="subtitle">MSc Computer Science student · ETH Zürich<br>Security &amp; reliability of AI agents</p>
-          <div class="links" aria-label="Contact and profiles">
-            <a href="mailto:gzingrillo@ethz.ch">Email</a>
-            <a href="https://github.com/giuliozing">GitHub</a>
-            <a href="https://www.linkedin.com/in/giulio-zingrillo">LinkedIn</a>
-            <a href="https://scholar.google.com/citations?user=P-XuWfkAAAAJ">Scholar</a>
-          </div>
-        </div>
-        <img class="portrait" src="https://avatars.githubusercontent.com/u/117290812?v=4" alt="Portrait of Giulio Zingrillo" width="128" height="145" decoding="async">
-      </div>
-      <nav aria-label="Main navigation">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#other">Other experience</a>
-        <a href="#awards">Awards</a>
-        <a href="#code">Code</a>
-      </nav>
-    </header>
-    <main>
-      <section id="about" aria-label="About me" class="intro">
-        <p>I am an MSc student in Computer Science at ETH Zurich, majoring in Machine Intelligence. I have a strong interest in AI security, a field I research with various institutions around the world and which, in my view, has the merit of combining the more technical aspects of the discipline with more human and societal ones.</p>
-        <p>Since my time in high school, I have been deeply passionate about politics and representation, and I am still actively looking for a way to combine this with computer science.</p>
-      </section>
-
-      <section id="research" aria-labelledby="research-heading">
-        <h2 id="research-heading">Research experience</h2>
-        <dl class="timeline">
-          <div class="experience">
-            <dt>Sep 2026 – present</dt>
-            <dd><h3>Massachusetts Institute of Technology</h3><span class="role">Visiting Student Researcher · on-site</span><p>Agentic architectures for research and harness optimization, also as part of my ETH semester project. Group of Prof. Tomaso Poggio; supervisor: Dr. Pierfrancesco Beneventano.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Jun – Sep 2026</dt>
-            <dd><h3>University of Cambridge</h3><span class="role">Visiting Student Researcher · on-site</span><p>Security of Computer-Use Agents (CUAs). Group of Prof. Robert Mullins; supervisor: Hanna Foerster.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Feb – Jun 2026</dt>
-            <dd><h3>University of Oxford</h3><span class="role">Visiting Student Researcher · Torr Vision Lab · remote</span><p>AI Scientists: benchmarking research agents for plagiarism and research-integrity risks. Group of Prof. Philip Torr; supervisor: Junchi Yu.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Dec 2025 – present</dt>
-            <dd><h3>Northeastern University</h3><span class="role">Visiting Student Researcher · Mentis Group · hybrid</span><p>Secure over-the-air federated learning algorithms. Group of Prof. Francesco Restuccia; supervisor: Dr. Francesca Meneghello.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Jun 2024 – May 2026</dt>
-            <dd><h3>Sant’Anna School of Advanced Studies</h3><span class="role">Research Assistant · TeCIP Institute · on-site</span><p>Adversarial attacks and defences for in-switch neural networks for network intrusion detection, including wire-speed defences.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Jan – Jul 2025</dt>
-            <dd><h3>CNIT</h3><span class="role">Research Intern · PNTLab · on-site</span><p>Six-month research contract on the EU project CLEVER: adversarial AI for network intrusion detection. Scientific coordinator: Ing. Filippo Cugini.</p></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="publications" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">Publications</h2>
-        <div class="paper-list">
-        <article class="paper-card" aria-labelledby="title-cobra">
+<a class="skip" href="#about">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <h1>Giulio Zingrillo</h1>
+    <p class="affiliation">Computer Science · ETH Zürich</p>
+    <nav class="profile-links" aria-label="Contact and profiles">
+      <a href="mailto:gzingrillo@ethz.ch">Email</a>
+      <a href="https://github.com/giuliozing">GitHub</a>
+      <a href="https://www.linkedin.com/in/giulio-zingrillo">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=P-XuWfkAAAAJ">Google Scholar</a>
+      <a href="assets/giulio-zingrillo-cv.pdf">CV</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" id="about" aria-label="About me">
+      <p>I’m an MSc student in Computer Science at <strong>ETH Zürich</strong>, majoring in Machine Intelligence. I study the <strong>security and reliability of AI agents</strong>: how they can fail, how to evaluate them, and how to make them safer.</p>
+      <p>I’m currently a visiting student researcher at <strong>MIT</strong>, working on agentic architectures for research and harness optimization. My broader interests connect the technical challenges of AI security with their human and societal implications.</p>
+    </section>
+    <section id="background" aria-labelledby="background-heading">
+      <h2 id="background-heading">Background</h2>
+      <p>I previously worked on computer-use agent security at <strong>Cambridge</strong> and research-integrity risks in AI scientists at <strong>Oxford</strong>. At <strong>Sant’Anna</strong> and <strong>CNIT</strong>, I studied adversarial attacks and defences for neural networks deployed in programmable switches. I worked with <strong>Northeastern University</strong> on secure federated learning.</p>
+      <p>I earned my BEng in Computer Engineering at the <strong>University of Pisa</strong> (110/110 cum laude; GPA <strong>29.41/30</strong>), receiving the University’s Excellence Medal, and completed Sant’Anna’s School of Excellence Diploma with 100/100 cum laude.</p>
+      <a class="text-link" href="assets/giulio-zingrillo-cv.pdf">Full background and CV</a>
+    </section>
+    <section id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <ol class="news-list">
+<li><time datetime="2026-10">Oct 2026</time><p>Our paper on <a href="https://arxiv.org/abs/2610.03089">securing computer-use agents against branch steering attacks</a> is out, and has been accepted at the <a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop at NeurIPS 2026</a>.</p></li>
+<li><time datetime="2026-09">Sep 2026</time><p>Joined <strong>MIT</strong> as a visiting student researcher, working on agentic architectures for research and harness optimization with Pierfrancesco Beneventano in Tomaso Poggio’s group.</p></li>
+<li><time datetime="2026-09">Sep 2026</time><p>Started as a teaching assistant for <strong>Big Data at ETH Zürich</strong>.</p></li>
+<li><time datetime="2026-08">Aug 2026</time><p>Attended <a href="https://cmmrs.mpi-sws.org/">CMMRS</a>, the Cornell, Maryland, Max Planck Pre-doctoral Research School in Saarbrücken, as a fully funded participant.</p></li>
+<li><time datetime="2026-06">Jun 2026</time><p>Joined the <strong>University of Cambridge</strong> as a visiting student researcher, working on computer-use agent security with Hanna Foerster in Robert Mullins’s group.</p></li>
+      </ol>
+      <details class="news-archive">
+        <summary>Earlier news <span class="count">(7)</span></summary>
+        <ol class="news-list">
+<li><time datetime="2026-06">Jun 2026</time><p>We had the opportunity to present our work on <a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">adversarial DDoS detection in P4 programmable switches</a> at the <a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC &amp; 6G Summit 2026</a> in Málaga.</p></li>
+<li><time datetime="2026-02">Feb 2026</time><p>Started a remote research visit at <strong>Oxford’s Torr Vision Lab</strong>, studying plagiarism and research-integrity risks in AI research agents with Junchi Yu.</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>Joined <strong>Northeastern University’s Mentis Group</strong> as a visiting student researcher, working on secure over-the-air federated learning.</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>Completed the School of Excellence Diploma at <strong>Sant’Anna</strong>, graduating with 100/100 cum laude.</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>Received the <a href="https://www.unipi.it/eventi/consegna-delle-medaglie-ai-laureati-con-lode-3/">University of Pisa’s Excellence Medal</a>, following my BEng in Computer Engineering with 110/110 cum laude.</p></li>
+<li><time datetime="2025-09">Sep 2025</time><p>Started my <strong>MSc in Computer Science at ETH Zürich</strong>, majoring in Machine Intelligence.</p></li>
+<li><time datetime="2025-06">Jun 2025</time><p>I had the opportunity to present our work on <a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">the robustness of in-switch neural networks</a> at <a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a> in Sapporo, supported by a scholarship.</p></li>
+        </ol>
+      </details>
+    </section>
+    <section id="publications" aria-labelledby="publications-heading">
+      <div class="section-heading"><h2 id="publications-heading">Publications</h2><a href="https://scholar.google.com/citations?user=P-XuWfkAAAAJ">Google Scholar</a></div>
+      <div class="paper-list">
+<article class="paper-card" aria-labelledby="title-cobra">
           <figure class="paper-figure">
             <a href="assets/papers/cobra.webp" target="_blank" rel="noopener" aria-label="View figure: The COBRA architecture (opens in a new tab)">
               <img src="assets/papers/cobra.webp" alt="COBRA architecture: committed planning, branch resolution and deterministic enforcement proxies." width="848" height="712" loading="lazy" decoding="async">
@@ -257,16 +68,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
             <figcaption>The COBRA architecture</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta">Agents in the Wild Workshop @ NeurIPS 2026 · Accepted</p>
+            <p class="paper-meta"><a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop @ NeurIPS 2026</a> · Accepted</p>
             <h3 class="paper-title" id="title-cobra"><a href="https://arxiv.org/abs/2610.03089">Securing Computer-Use Agents Against Branch Steering Attacks</a></h3>
             <p class="authors">G. Zingrillo, H. Foerster, I. Shumailov, Y. Zhao, R. Mullins</p>
-            <p class="abstract-label">Abstract summary</p>
-            <p class="paper-abstract" id="abstract-cobra">Computer-use agents can be redirected by untrusted page content and tool responses even when execution follows an approved plan. This work studies branch steering as a data-flow integrity problem, introduces STEER-Bench to measure it, and presents COBRA: an architecture that constrains what each trusted branch may do across graphical and MCP interactions. The evaluation examines security, benign-task utility and the practical costs of enforcing these constraints.</p>
-            <button class="abstract-toggle" type="button" aria-expanded="false" aria-controls="abstract-cobra" hidden>Read more<span class="sr-only"> about Securing Computer-Use Agents Against Branch Steering Attacks</span></button>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2610.03089">Preprint ↗</a><a href="https://github.com/giuliozing/securing-cuas-against-branch-steering">Code ↗</a></div>
+            <details class="abstract"><summary>Abstract summary</summary>
+            <p class="paper-abstract" id="abstract-cobra">Computer-use agents can be redirected by untrusted page content and tool responses even when execution follows an approved plan. This work studies branch steering as a data-flow integrity problem, introduces STEER-Bench to measure it, and presents COBRA: an architecture that constrains what each trusted branch may do across graphical and MCP interactions. The evaluation examines security, benign-task utility and the practical costs of enforcing these constraints.</p></details>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2610.03089">Preprint</a><a href="https://github.com/giuliozing/securing-cuas-against-branch-steering">Code</a></div>
           </div>
         </article>
-        <article class="paper-card" aria-labelledby="title-eucnc">
+<article class="paper-card" aria-labelledby="title-eucnc">
           <figure class="paper-figure">
             <a href="assets/papers/eucnc-setup.svg" target="_blank" rel="noopener" aria-label="View diagram: In-switch detection setup (opens in a new tab)">
               <img src="assets/papers/eucnc-setup.svg" alt="Diagram of TCP packet features entering a P4 switch with parallel attack and adversarial detectors combined into one decision." width="800" height="560" loading="lazy" decoding="async">
@@ -274,16 +84,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
             <figcaption>In-switch detection setup</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta">EuCNC 2026 · Málaga, Spain</p>
+            <p class="paper-meta"><a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC 2026</a> · Málaga, Spain</p>
             <h3 class="paper-title" id="title-eucnc"><a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">DDoS Adversarial Attacks Detection with Deep Neural Networks in P4 Programmable Switches</a></h3>
             <p class="authors">G. Zingrillo, L. Ismail, E. Paolini, F. Paolucci, F. Cugini, L. De Marinis</p>
-            <p class="abstract-label">Abstract summary</p>
-            <p class="paper-abstract" id="abstract-eucnc">Running neural intrusion detection directly in programmable switches offers low-latency protection, but adversarially modified traffic can undermine its predictions. This work adds an adversarial detector alongside the primary DDoS classifier, distils both models into lookup tables, and executes them together on an Intel Tofino switch. Experiments on Edge-IIoTset examine white-, grey- and black-box attacks and compare the hardware implementation with its software reference.</p>
-            <button class="abstract-toggle" type="button" aria-expanded="false" aria-controls="abstract-eucnc" hidden>Read more<span class="sr-only"> about DDoS Adversarial Attacks Detection with Deep Neural Networks in P4 Programmable Switches</span></button>
-            <div class="paper-links"><a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">Paper ↗</a><a href="https://github.com/giuliozing/p4-adversarial-ddos-detector">Code ↗</a></div>
+            <details class="abstract"><summary>Abstract summary</summary>
+            <p class="paper-abstract" id="abstract-eucnc">Running neural intrusion detection directly in programmable switches offers low-latency protection, but adversarially modified traffic can undermine its predictions. This work adds an adversarial detector alongside the primary DDoS classifier, distils both models into lookup tables, and executes them together on an Intel Tofino switch. Experiments on Edge-IIoTset examine white-, grey- and black-box attacks and compare the hardware implementation with its software reference.</p></details>
+            <div class="paper-links"><a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">Paper</a><a href="https://github.com/giuliozing/p4-adversarial-ddos-detector">Code</a></div>
           </div>
         </article>
-        <article class="paper-card" aria-labelledby="title-oecc">
+<article class="paper-card" aria-labelledby="title-oecc">
           <figure class="paper-figure">
             <a href="assets/papers/oecc-setup.svg" target="_blank" rel="noopener" aria-label="View diagram: Robustness evaluation setup (opens in a new tab)">
               <img src="assets/papers/oecc-setup.svg" alt="Diagram of 5G-NIDD packet features evaluated with a full-precision neural network and a quantized LUT model under adversarial perturbations." width="800" height="560" loading="lazy" decoding="async">
@@ -291,188 +100,49 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
             <figcaption>Robustness evaluation setup</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta">OECC/PSC 2025 · Sapporo, Japan</p>
+            <p class="paper-meta"><a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a> · Sapporo, Japan</p>
             <h3 class="paper-title" id="title-oecc"><a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">Assessing the Robustness of In-Switch Neural Networks Against Adversarial DDoS Attacks</a></h3>
             <p class="authors">G. Zingrillo, E. Paolini, N. Andriolli, F. Paolucci, F. Cugini, G. Contestabile, P. Castoldi, L. De Marinis</p>
-            <p class="abstract-label">Abstract summary</p>
-            <p class="paper-abstract" id="abstract-oecc">This study examines how neural intrusion detectors behave under adversarial traffic once they are deployed in programmable network switches. It compares full-precision models with lookup-table implementations based on integer quantization, using both gradient-based and decision-based attacks. The experiments show that the quantization needed for switch deployment can also improve resilience to these perturbations.</p>
-            <button class="abstract-toggle" type="button" aria-expanded="false" aria-controls="abstract-oecc" hidden>Read more<span class="sr-only"> about Assessing the Robustness of In-Switch Neural Networks Against Adversarial DDoS Attacks</span></button>
-            <div class="paper-links"><a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">Paper ↗</a><a href="https://github.com/giuliozing/inswitch-nids-adversarial-robustness">Code ↗</a></div>
+            <details class="abstract"><summary>Abstract summary</summary>
+            <p class="paper-abstract" id="abstract-oecc">This study examines how neural intrusion detectors behave under adversarial traffic once they are deployed in programmable network switches. It compares full-precision models with lookup-table implementations based on integer quantization, using both gradient-based and decision-based attacks. The experiments show that the quantization needed for switch deployment can also improve resilience to these perturbations.</p></details>
+            <div class="paper-links"><a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">Paper</a><a href="https://github.com/giuliozing/inswitch-nids-adversarial-robustness">Code</a></div>
           </div>
         </article>
-        </div>
-      </section>
-
-      <section id="under-review" aria-labelledby="under-review-heading">
-        <h2 id="under-review-heading">Papers under review</h2>
-        <ul class="paper-statuses">
-            <li><span class="paper-title">Robust In-Switch Neural Networks Against Adversarial DDoS Attacks</span><span class="paper-meta">Journal of Network and Computer Applications · Under review</span></li>
-            <li><span class="paper-title">One paper under review at ICLR 2027 <b>(Top 3% by review score!)</b></span></li>
-            <li><span class="paper-title">Composable Wire-Speed ML through LUT-Distilled Model Fusion in Programmable Packet-Optical Nodes</span><span class="paper-meta">Optical Fiber Communication Conference and Exposition (OFC) · Under review</span></li>
+      </div>
+      <details class="under-review">
+        <summary>Work under review</summary>
+        <ul>
+          <li>Robust In-Switch Neural Networks Against Adversarial DDoS Attacks <span>· Journal of Network and Computer Applications</span></li>
+          <li>Composable Wire-Speed ML through LUT-Distilled Model Fusion in Programmable Packet-Optical Nodes <span>· OFC</span></li>
+          <li>One paper under review at ICLR 2027.</li>
         </ul>
-      </section>
-
-      <section id="education" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <dl class="timeline">
-          <div class="experience">
-            <dt>Sep 2025 – present</dt>
-            <dd><h3>ETH Zürich</h3><p>MSc in Computer Science. Major in Machine Intelligence, minor in Data Management.</p><p class="education-note">GPA: <strong>5.87/6.00</strong>.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Oct 2022 – Dec 2025</dt>
-            <dd><h3>Sant’Anna School of Advanced Studies</h3><p>School of Excellence Diploma in Computer Engineering · Honors Student.</p><p class="education-note">GPA: <strong>30.0/30</strong> · Diploma: <strong>100/100 cum laude</strong>.<br>Full-tuition scholarship (€50,000).</p><p class="education-note">Student Representative for Engineering; President of the Orientation Commission.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Sep 2022 – Jul 2025</dt>
-            <dd><h3>University of Pisa</h3><p>Bachelor of Engineering in Computer Engineering.</p><p class="education-note">GPA: <strong>29.41/30</strong> · Degree: <strong>110/110 cum laude</strong>.<br>University of Pisa Excellence Medal for academic performance.</p></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="service" aria-labelledby="service-heading">
-        <h2 id="service-heading">Academic service</h2>
-        <p>Peer reviewer for the <em>Computer Networks</em> journal and the IFIP Networking Conference.</p>
-      </section>
-
-      <section id="other" aria-labelledby="other-heading">
-        <h2 id="other-heading">Other experience</h2>
-        <dl class="timeline">
-          <div class="experience">
-            <dt>Sep 2026 – Jan 2027</dt>
-            <dd><h3>ETH Zürich</h3><span class="role">Teaching Assistant · Big Data</span></dd>
-          </div>
-          <div class="experience">
-            <dt>Mar 2024 – Sep 2025</dt>
-            <dd><h3><a href="https://eteamsquadracorse.unipi.it/">E-Team Squadra Corse</a></h3><span class="role">Software Engineer · University of Pisa’s Formula SAE team</span><p>SLAM development and ROS2 integration for the driverless car.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Oct 2022 – Sep 2025</dt>
-            <dd><h3><a href="https://jebesantanna.it/">JEBE Sant’Anna</a> <span class="aside-note">— still on their homepage, apparently :)</span></h3><span class="role">Project Manager · IT Division</span><p>Led a team developing software to automate business processes for companies in Tuscany.</p></dd>
-          </div>
-          <div class="experience">
-            <dt>Apr – May 2023</dt>
-            <dd><h3>Liceo Scientifico Cavour, Rome</h3><span class="role">Web Development Teacher</span></dd>
-          </div>
-        </dl>
-        <div class="notes languages">
-          <h3>Languages</h3>
-          <p>Italian (native), English (IELTS 8.0 + Cambridge C2 certificate), French (conversational), German (basic).</p>
-        </div>
-      </section>
-
-      <section id="awards" aria-labelledby="awards-heading">
-        <h2 id="awards-heading">Academic activities &amp; awards</h2>
-        <div class="notes">
-          <p><a href="https://cmmrs.mpi-sws.org/">CMMRS</a> · Saarbrücken, August 2026. Selected participant in the Cornell, Maryland, Max Planck Pre-doctoral Research School; fully funded, with an acceptance rate below 10%.</p>
-          <p><strong>OECC/PSC 2025, Sapporo.</strong> Student presenter, awarded a full-tuition scholarship to attend and present my work on the robustness of in-switch neural networks.</p>
-          <p><strong>Sant'Anna School of Advanced Studies</strong> Awarded a full-tuition scholarship (50k euros) as a honors student.</p>
-          <p>Listed in the <strong>Italian National Registry of Academic Excellence</strong>.</p>
-          <p><strong>First place, JEIOM Business Game · Modena, 2023.</strong> Designed a digital system for food and beverage distribution at large-scale events.</p>
-        </div>
-      </section>
-
-      <section id="code" aria-labelledby="code-heading">
-        <h2 id="code-heading">Selected code</h2>
-        <ul class="code-list">
-          <li><a href="https://github.com/giuliozing/securing-cuas-against-branch-steering">Securing computer-use agents</a><p><strong>University of Cambridge · Visiting Student Researcher.</strong> Code and benchmarks for our work on branch steering attacks.</p></li>
-          <li><a href="https://github.com/giuliozing/p4-adversarial-ddos-detector">Adversarial DDoS detection in P4</a><p><strong>CNIT &amp; Scuola Superiore Sant’Anna · Research internship.</strong> Reproduction code for the EuCNC 2026 paper on adversarial DDoS detection.</p></li>
-          <li><a href="https://github.com/giuliozing/inswitch-nids-adversarial-robustness">Robustness of in-switch neural networks</a><p><strong>CNIT &amp; Scuola Superiore Sant’Anna · Research internship.</strong> Reproduction code for the OECC/PSC 2025 paper on in-switch neural network robustness.</p></li>
-          <li><a href="https://github.com/giuliozing/cnit-internship-inswitch-nids">In-switch intrusion detection</a><p><strong>CNIT · Research internship, Jan–Jul 2025.</strong> Full pipeline developed in collaboration with Scuola Superiore Sant’Anna.</p></li>
-        </ul>
-      </section>
-
-    </main>
-    <footer>
-      <a href="mailto:gzingrillo@ethz.ch">gzingrillo@ethz.ch</a>
-      <span>Updated October 2026</span>
-    </footer>
-  </div>
-  <script>
-(() => {
-  const intro = document.querySelector('.opening');
-  const page = document.querySelector('.page');
-  if (!intro || !page) return;
-
-  let seen = false;
-  try { seen = sessionStorage.getItem('gz-opening-v2') === 'seen'; } catch (_) {}
-  if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let frame;
-  let safetyTimer;
-  let closed = false;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const paths = [...intro.querySelectorAll('.wave-line')];
-  const skip = intro.querySelector('button');
-
-  const close = () => {
-    if (closed) return;
-    closed = true;
-    cancelAnimationFrame(frame);
-    clearTimeout(safetyTimer);
-    page.inert = false;
-    document.documentElement.classList.remove('is-entering');
-    intro.classList.add('is-leaving');
-    document.removeEventListener('keydown', onKey);
-    motion.removeEventListener?.('change', onMotion);
-    try { sessionStorage.setItem('gz-opening-v2', 'seen'); } catch (_) {}
-    if (document.activeElement === skip) document.querySelector('.skip').focus({ preventScroll: true });
-    setTimeout(() => { intro.hidden = true; }, 400);
-  };
-  const onKey = (event) => { if (event.key === 'Escape' || event.key === 'Tab') close(); };
-  const onMotion = (event) => { if (event.matches) close(); };
-
-  try {
-    // The page stays readable if JavaScript is unavailable. This layer is
-    // enabled only after all the elements and preferences have been checked.
-    safetyTimer = setTimeout(close, 2100);
-    skip.addEventListener('click', close);
-    document.addEventListener('keydown', onKey);
-    motion.addEventListener?.('change', onMotion);
-    intro.hidden = false;
-    page.inert = true;
-    document.documentElement.classList.add('is-entering');
-    const start = performance.now();
-    const draw = (now) => {
-      if (closed) return;
-      const elapsed = now - start;
-      if (elapsed >= 1350) { close(); return; }
-      const progress = elapsed / 1350;
-      const amplitude = 12 + 20 * Math.sin(progress * Math.PI);
-      paths.forEach((path, layer) => {
-        let shape = '';
-        for (let i = 0; i <= 160; i++) {
-          const t = i / 160;
-          const envelope = Math.sin(t * Math.PI) ** 1.4;
-          const phase = t * Math.PI * 4 - elapsed * .003 + layer * .32;
-          const y = 100 + Math.sin(phase) * amplitude * envelope
-            + Math.cos(t * Math.PI * 2 + elapsed * .0015) * 9 * envelope;
-          shape += `${i === 0 ? 'M' : 'L'}${(t * 800).toFixed(1)},${y.toFixed(1)} `;
-        }
-        path.setAttribute('d', shape);
-      });
-      frame = requestAnimationFrame(draw);
-    };
-    frame = requestAnimationFrame(draw);
-  } catch (_) { close(); }
-})();
-
-
-(() => {
-  document.querySelectorAll('.abstract-toggle').forEach(button => {
-    const abstract = document.getElementById(button.getAttribute('aria-controls'));
-    if (!abstract) return;
-    abstract.classList.add('is-clamped');
-    button.hidden = false;
-    const title = button.querySelector('.sr-only');
-    button.addEventListener('click', () => {
-      const expanded = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(expanded));
-      abstract.classList.toggle('is-clamped', !expanded);
-      button.firstChild.textContent = expanded ? 'Show less' : 'Read more';
-    });
-  });
-})();
-  </script>
+      </details>
+    </section>
+    <section id="code" aria-labelledby="code-heading">
+      <h2 id="code-heading">Selected code</h2>
+      <ul class="code-list">
+        <li><h3><a href="https://github.com/giuliozing/securing-cuas-against-branch-steering">Securing computer-use agents</a></h3><p>Code and benchmarks for studying branch steering attacks and enforcing trusted execution constraints.</p></li>
+        <li><h3><a href="https://github.com/giuliozing/p4-adversarial-ddos-detector">Adversarial DDoS detection in P4</a></h3><p>Reproduction code for our EuCNC 2026 work on adversarial detection in programmable switches.</p></li>
+        <li><h3><a href="https://github.com/giuliozing/inswitch-nids-adversarial-robustness">Robustness of in-switch neural networks</a></h3><p>Reproduction code for our OECC/PSC 2025 work on adversarial robustness and quantization.</p></li>
+        <li><h3><a href="https://github.com/giuliozing/cnit-internship-inswitch-nids">In-switch intrusion detection</a></h3><p>The full pipeline developed during my research internship at CNIT, in collaboration with Sant’Anna.</p></li>
+      </ul>
+    </section>
+    <section id="outside" aria-labelledby="outside-heading">
+      <h2 id="outside-heading">Outside research</h2>
+      <p>I’ve been interested in <strong>politics and representation</strong> since high school. At Sant’Anna, I served as Student Representative for Engineering and President of the Orientation Commission. I’m still exploring ways to bring this interest together with computer science.</p>
+      <p>Away from my desk, I enjoy jogging and cycling.</p>
+    </section>
+    <figure class="home-illustration" id="rome">
+      <div class="drawing-stage">
+        <img id="rome-drawing" src="assets/via-santa-maria-ausiliatrice-color.png" alt="A colour pointillist view inspired by 1950s Via di Santa Maria Ausiliatrice in Rome: warm-toned apartment buildings, balconies, trees and pavements lead towards the basilica at the end of the street." width="1536" height="1024" loading="lazy" decoding="async">
+        <canvas id="rome-particles" aria-hidden="true" hidden></canvas>
+      </div>
+      <figcaption><span>Via di Santa Maria Ausiliatrice, Rome — a view inspired by the 1950s.</span><button id="replay-drawing" type="button" hidden>Replay drawing</button></figcaption>
+      <details class="art-credit"><summary>Illustration reference</summary><p>A pointillist interpretation inspired by a <a href="https://www.romasparita.eu/foto-roma-sparita/1768/via-di-santa-maria-ausiliatrice">historical view of Via di Santa Maria Ausiliatrice</a>, catalogued by Roma Sparita as dating from the 1950s–1960s. An artistic reinterpretation of my neighbourhood in daylight and colour.</p></details>
+    </figure>
+  </main>
+  <footer><a href="mailto:gzingrillo@ethz.ch">gzingrillo@ethz.ch</a><span>Updated December 2026</span></footer>
+</div>
+  <script src="drawing.js" defer></script>
 </body>
 </html>

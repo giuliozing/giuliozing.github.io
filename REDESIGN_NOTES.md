@@ -3,8 +3,9 @@
 ## Layout
 
 - Nome e titoli in Times New Roman; testo in Arial, senza font esterni.
-- Bio e background brevi, News, Publications, Selected code e Outside research.
-- Cinque news visibili e altre sette espandibili.
+- Bio adattata dal sito precedente, background breve, esperienze di ricerca espandibili, News, Publications, Selected code e Outside research.
+- Oxford e Northeastern sono nelle esperienze complete e nelle news, senza rilievo nella bio. MIT resta nel background senza indicare una presenza attuale sul posto.
+- Tutte le dodici news in un riquadro scorrevole, accessibile anche da tastiera.
 - Pubblicazioni con figure, autori, abstract espandibili, link ai paper e agli eventi.
 - Link diretto al CV PDF fornito dall’autore.
 - Intro a schermo intero rimossa.
@@ -28,8 +29,8 @@
 | Settembre 2025 | Inizio del master a ETH |
 | Giugno 2025 | Presentazione a OECC/PSC, Sapporo |
 
-- OECC/PSC: https://www.oeccpsc2025.org/ (29 giugno – 3 luglio 2025).
-- EuCNC: https://www.eucnc.eu/2026/www.eucnc.eu/index.html (2–5 giugno 2026).
+- OECC/PSC: https://www.oeccpsc2025.org/ (29 giugno - 3 luglio 2025).
+- EuCNC: https://www.eucnc.eu/2026/www.eucnc.eu/index.html (2-5 giugno 2026).
 - Workshop: https://agentwild-workshop.github.io/neurips2026/.
   Decisioni comunicate il 29 settembre 2026; elenco degli accettati annunciato
   il 12 ottobre. La news di ottobre annuncia il preprint e l’accettazione,
@@ -41,13 +42,11 @@
 
 `assets/via-santa-maria-ausiliatrice-color.png` raffigura una reinterpretazione
 puntinista a colori di Via di Santa Maria Ausiliatrice, con i palazzi ai lati e
-la basilica in fondo. La didascalia indica una veduta ispirata agli anni Cinquanta.
+la basilica in fondo. La veduta è compatta e subito sotto il nome. La didascalia indica gli anni Sessanta e il quartiere di Roma di provenienza. Il riferimento non compare più nella pagina.
 
 Il riferimento storico è catalogato da Roma Sparita come anni Cinquanta/Sessanta:
 https://www.romasparita.eu/foto-roma-sparita/1768/via-di-santa-maria-ausiliatrice.
 Il disegno mantiene la prospettiva generale, reinterpretandola in luce diurna
 e a colori; non costituisce una ricostruzione documentaria esatta.
 
-L’animazione di composizione dei punti dura 1,5 secondi e parte una volta quando
-la veduta entra nella parte visibile della pagina. Include un comando per
-ripeterla, un’alternativa statica senza JavaScript e rispetto del movimento ridotto.
+L’animazione dura 1,5 secondi e parte dopo 200 ms con almeno il 65% della veduta effettivamente visibile e la scheda attiva. Se viene interrotta uscendo dalla vista o passando a un’altra scheda, si ripropone al ritorno. Include replay, alternativa statica e rispetto del movimento ridotto.

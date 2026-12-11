@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Giulio Zingrillo — MSc student at ETH Zürich researching the security and reliability of AI agents.">
+  <meta name="description" content="Giulio Zingrillo. MSc student at ETH Zürich researching the security and reliability of AI agents.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>Giulio Zingrillo</title>
@@ -15,7 +15,14 @@
 <div class="page">
   <header class="masthead">
     <h1>Giulio Zingrillo</h1>
-    <p class="affiliation">Computer Science · ETH Zürich</p>
+    <figure class="home-illustration" id="rome">
+      <div class="drawing-stage">
+        <img id="rome-drawing" src="assets/via-santa-maria-ausiliatrice-color.png" alt="A colour pointillist view inspired by 1960s Via di Santa Maria Ausiliatrice in Rome: warm-toned apartment buildings, balconies, trees and pavements lead towards the basilica at the end of the street." width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async">
+        <canvas id="rome-particles" aria-hidden="true" hidden></canvas>
+      </div>
+      <figcaption><span>Via di Santa Maria Ausiliatrice in the 1960s, the neighbourhood in Rome I’m from.</span><button id="replay-drawing" type="button" hidden>Replay drawing</button></figcaption>
+    </figure>
+    <p class="affiliation">Computer Science at ETH Zürich</p>
     <nav class="profile-links" aria-label="Contact and profiles">
       <a href="mailto:gzingrillo@ethz.ch">Email</a>
       <a href="https://github.com/giuliozing">GitHub</a>
@@ -26,36 +33,43 @@
   </header>
   <main>
     <section class="intro" id="about" aria-label="About me">
-      <p>I’m an MSc student in Computer Science at <strong>ETH Zürich</strong>, majoring in Machine Intelligence. I study the <strong>security and reliability of AI agents</strong>: how they can fail, how to evaluate them, and how to make them safer.</p>
-      <p>I’m currently a visiting student researcher at <strong>MIT</strong>, working on agentic architectures for research and harness optimization. My broader interests connect the technical challenges of AI security with their human and societal implications.</p>
+      <p>I’m an MSc student in Computer Science at <strong>ETH Zürich</strong>, majoring in Machine Intelligence. I have a strong interest in <strong>AI security</strong>, a field I research with groups around the world and which, to me, brings together the technical side of computer science with its human and societal implications.</p>
     </section>
     <section id="background" aria-labelledby="background-heading">
       <h2 id="background-heading">Background</h2>
-      <p>I previously worked on computer-use agent security at <strong>Cambridge</strong> and research-integrity risks in AI scientists at <strong>Oxford</strong>. At <strong>Sant’Anna</strong> and <strong>CNIT</strong>, I studied adversarial attacks and defences for neural networks deployed in programmable switches. I worked with <strong>Northeastern University</strong> on secure federated learning.</p>
+      <p>My research has included adversarial machine learning for programmable switches at <strong>Sant’Anna</strong> and <strong>CNIT</strong>, computer-use agent security at <strong>Cambridge</strong>, and agentic architectures for research at <strong>MIT</strong>.</p>
       <p>I earned my BEng in Computer Engineering at the <strong>University of Pisa</strong> (110/110 cum laude; GPA <strong>29.41/30</strong>), receiving the University’s Excellence Medal, and completed Sant’Anna’s School of Excellence Diploma with 100/100 cum laude.</p>
       <a class="text-link" href="assets/giulio-zingrillo-cv.pdf">Full background and CV</a>
+      <details class="research-history">
+        <summary>Research experience</summary>
+        <dl class="research-timeline">
+          <div><dt>Sep 2026 to present</dt><dd><h3>Massachusetts Institute of Technology</h3><p>Agentic architectures for research and harness optimization. Group of Tomaso Poggio, supervised by Pierfrancesco Beneventano. Currently wrapping up the project.</p></dd></div>
+          <div><dt>Jun to Sep 2026</dt><dd><h3>University of Cambridge</h3><p>Computer-use agent security with Hanna Foerster in Robert Mullins’s group.</p></dd></div>
+          <div><dt>Feb to Jun 2026</dt><dd><h3>University of Oxford</h3><p>Remote research visit at the Torr Vision Lab, studying plagiarism and research-integrity risks in AI research agents with Junchi Yu.</p></dd></div>
+          <div><dt>Dec 2025 to Jun 2026</dt><dd><h3>Northeastern University</h3><p>Secure over-the-air federated learning with Francesca Meneghello in Francesco Restuccia’s Mentis Group.</p></dd></div>
+          <div><dt>Jun 2024 to May 2026</dt><dd><h3>Sant’Anna School of Advanced Studies</h3><p>Research assistant at the TeCIP Institute, working on adversarial attacks and defences for in-switch neural intrusion detectors.</p></dd></div>
+          <div><dt>Jan to Jul 2025</dt><dd><h3>CNIT</h3><p>Research internship at PNTLab on the EU project CLEVER, studying adversarial AI for network intrusion detection with Filippo Cugini.</p></dd></div>
+        </dl>
+      </details>
     </section>
     <section id="news" aria-labelledby="news-heading">
-      <h2 id="news-heading">News</h2>
-      <ol class="news-list">
-<li><time datetime="2026-10">Oct 2026</time><p>Our paper on <a href="https://arxiv.org/abs/2610.03089">securing computer-use agents against branch steering attacks</a> is out, and has been accepted at the <a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop at NeurIPS 2026</a>.</p></li>
-<li><time datetime="2026-09">Sep 2026</time><p>Joined <strong>MIT</strong> as a visiting student researcher, working on agentic architectures for research and harness optimization with Pierfrancesco Beneventano in Tomaso Poggio’s group.</p></li>
-<li><time datetime="2026-09">Sep 2026</time><p>Started as a teaching assistant for <strong>Big Data at ETH Zürich</strong>.</p></li>
-<li><time datetime="2026-08">Aug 2026</time><p>Attended <a href="https://cmmrs.mpi-sws.org/">CMMRS</a>, the Cornell, Maryland, Max Planck Pre-doctoral Research School in Saarbrücken, as a fully funded participant.</p></li>
-<li><time datetime="2026-06">Jun 2026</time><p>Joined the <strong>University of Cambridge</strong> as a visiting student researcher, working on computer-use agent security with Hanna Foerster in Robert Mullins’s group.</p></li>
-      </ol>
-      <details class="news-archive">
-        <summary>Earlier news <span class="count">(7)</span></summary>
+      <div class="section-heading"><h2 id="news-heading">News</h2><span class="scroll-hint" id="news-hint">Scroll for older news</span></div>
+      <div class="news-scroll" tabindex="0" role="region" aria-labelledby="news-heading" aria-describedby="news-hint">
         <ol class="news-list">
-<li><time datetime="2026-06">Jun 2026</time><p>We had the opportunity to present our work on <a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">adversarial DDoS detection in P4 programmable switches</a> at the <a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC &amp; 6G Summit 2026</a> in Málaga.</p></li>
-<li><time datetime="2026-02">Feb 2026</time><p>Started a remote research visit at <strong>Oxford’s Torr Vision Lab</strong>, studying plagiarism and research-integrity risks in AI research agents with Junchi Yu.</p></li>
-<li><time datetime="2025-12">Dec 2025</time><p>Joined <strong>Northeastern University’s Mentis Group</strong> as a visiting student researcher, working on secure over-the-air federated learning.</p></li>
-<li><time datetime="2025-12">Dec 2025</time><p>Completed the School of Excellence Diploma at <strong>Sant’Anna</strong>, graduating with 100/100 cum laude.</p></li>
-<li><time datetime="2025-12">Dec 2025</time><p>Received the <a href="https://www.unipi.it/eventi/consegna-delle-medaglie-ai-laureati-con-lode-3/">University of Pisa’s Excellence Medal</a>, following my BEng in Computer Engineering with 110/110 cum laude.</p></li>
-<li><time datetime="2025-09">Sep 2025</time><p>Started my <strong>MSc in Computer Science at ETH Zürich</strong>, majoring in Machine Intelligence.</p></li>
-<li><time datetime="2025-06">Jun 2025</time><p>I had the opportunity to present our work on <a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">the robustness of in-switch neural networks</a> at <a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a> in Sapporo, supported by a scholarship.</p></li>
+<li><time datetime="2026-10">Oct 2026</time><p>Our paper on <a href="https://arxiv.org/abs/2610.03089">securing computer-use agents against branch steering attacks</a> is out! It has also been accepted at the <a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop at NeurIPS 2026</a>.</p></li>
+<li><time datetime="2026-09">Sep 2026</time><p>I joined <strong>MIT</strong> as a visiting student researcher, working on agentic architectures for research and harness optimization with Pierfrancesco Beneventano in Tomaso Poggio’s group.</p></li>
+<li><time datetime="2026-09">Sep 2026</time><p>I started as a teaching assistant for <strong>Big Data at ETH Zürich</strong>.</p></li>
+<li><time datetime="2026-08">Aug 2026</time><p>I had the chance to attend <a href="https://cmmrs.mpi-sws.org/">CMMRS</a>, the Cornell, Maryland, Max Planck Pre-doctoral Research School in Saarbrücken, as a fully funded participant.</p></li>
+<li><time datetime="2026-06">Jun 2026</time><p>I joined the <strong>University of Cambridge</strong> as a visiting student researcher, working on computer-use agent security with Hanna Foerster in Robert Mullins’s group.</p></li>
+<li><time datetime="2026-06">Jun 2026</time><p>We presented our work on <a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">adversarial DDoS detection in P4 programmable switches</a> at the <a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC &amp; 6G Summit 2026</a> in Málaga!</p></li>
+<li><time datetime="2026-02">Feb 2026</time><p>Started a remote research visit at Oxford’s Torr Vision Lab, studying plagiarism and research-integrity risks in AI research agents with Junchi Yu.</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>Started collaborating with Northeastern University’s Mentis Group as a visiting student researcher, working on secure over-the-air federated learning.</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>I completed the School of Excellence Diploma at <strong>Sant’Anna</strong>, graduating with 100/100 cum laude!</p></li>
+<li><time datetime="2025-12">Dec 2025</time><p>Received the <a href="https://www.unipi.it/eventi/consegna-delle-medaglie-ai-laureati-con-lode-3/">University of Pisa’s Excellence Medal</a>, following my BEng in Computer Engineering with 110/110 cum laude!</p></li>
+<li><time datetime="2025-09">Sep 2025</time><p>I started my <strong>MSc in Computer Science at ETH Zürich</strong>, majoring in Machine Intelligence.</p></li>
+<li><time datetime="2025-06">Jun 2025</time><p>I had the chance to present our work on <a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">the robustness of in-switch neural networks</a> at <a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a> in Sapporo, supported by a scholarship!</p></li>
         </ol>
-      </details>
+      </div>
     </section>
     <section id="publications" aria-labelledby="publications-heading">
       <div class="section-heading"><h2 id="publications-heading">Publications</h2><a href="https://scholar.google.com/citations?user=P-XuWfkAAAAJ">Google Scholar</a></div>
@@ -68,7 +82,7 @@
             <figcaption>The COBRA architecture</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta"><a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop @ NeurIPS 2026</a> · Accepted</p>
+            <p class="paper-meta"><a href="https://agentwild-workshop.github.io/neurips2026/">Agents in the Wild Workshop @ NeurIPS 2026</a> (accepted)</p>
             <h3 class="paper-title" id="title-cobra"><a href="https://arxiv.org/abs/2610.03089">Securing Computer-Use Agents Against Branch Steering Attacks</a></h3>
             <p class="authors">G. Zingrillo, H. Foerster, I. Shumailov, Y. Zhao, R. Mullins</p>
             <details class="abstract"><summary>Abstract summary</summary>
@@ -84,7 +98,7 @@
             <figcaption>In-switch detection setup</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta"><a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC 2026</a> · Málaga, Spain</p>
+            <p class="paper-meta"><a href="https://www.eucnc.eu/2026/www.eucnc.eu/index.html">EuCNC 2026</a>, Málaga, Spain</p>
             <h3 class="paper-title" id="title-eucnc"><a href="https://doi.org/10.1109/eucnc/6gsummit68295.2026.11577367">DDoS Adversarial Attacks Detection with Deep Neural Networks in P4 Programmable Switches</a></h3>
             <p class="authors">G. Zingrillo, L. Ismail, E. Paolini, F. Paolucci, F. Cugini, L. De Marinis</p>
             <details class="abstract"><summary>Abstract summary</summary>
@@ -100,7 +114,7 @@
             <figcaption>Robustness evaluation setup</figcaption>
           </figure>
           <div class="paper-details">
-            <p class="paper-meta"><a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a> · Sapporo, Japan</p>
+            <p class="paper-meta"><a href="https://www.oeccpsc2025.org/">OECC/PSC 2025</a>, Sapporo, Japan</p>
             <h3 class="paper-title" id="title-oecc"><a href="https://doi.org/10.23919/oecc/psc62146.2025.11111457">Assessing the Robustness of In-Switch Neural Networks Against Adversarial DDoS Attacks</a></h3>
             <p class="authors">G. Zingrillo, E. Paolini, N. Andriolli, F. Paolucci, F. Cugini, G. Contestabile, P. Castoldi, L. De Marinis</p>
             <details class="abstract"><summary>Abstract summary</summary>
@@ -112,8 +126,8 @@
       <details class="under-review">
         <summary>Work under review</summary>
         <ul>
-          <li>Robust In-Switch Neural Networks Against Adversarial DDoS Attacks <span>· Journal of Network and Computer Applications</span></li>
-          <li>Composable Wire-Speed ML through LUT-Distilled Model Fusion in Programmable Packet-Optical Nodes <span>· OFC</span></li>
+          <li>Robust In-Switch Neural Networks Against Adversarial DDoS Attacks <span>(Journal of Network and Computer Applications)</span></li>
+          <li>Composable Wire-Speed ML through LUT-Distilled Model Fusion in Programmable Packet-Optical Nodes <span>(OFC)</span></li>
           <li>One paper under review at ICLR 2027.</li>
         </ul>
       </details>
@@ -129,17 +143,9 @@
     </section>
     <section id="outside" aria-labelledby="outside-heading">
       <h2 id="outside-heading">Outside research</h2>
-      <p>I’ve been interested in <strong>politics and representation</strong> since high school. At Sant’Anna, I served as Student Representative for Engineering and President of the Orientation Commission. I’m still exploring ways to bring this interest together with computer science.</p>
+      <p>I’ve been interested in <strong>politics and representation</strong> since high school. At Sant’Anna, I served as Student Representative for Engineering and President of the Orientation Commission. I’m actively exploring ways to bring this interest together with computer science.</p>
       <p>Away from my desk, I enjoy jogging and cycling.</p>
     </section>
-    <figure class="home-illustration" id="rome">
-      <div class="drawing-stage">
-        <img id="rome-drawing" src="assets/via-santa-maria-ausiliatrice-color.png" alt="A colour pointillist view inspired by 1950s Via di Santa Maria Ausiliatrice in Rome: warm-toned apartment buildings, balconies, trees and pavements lead towards the basilica at the end of the street." width="1536" height="1024" loading="lazy" decoding="async">
-        <canvas id="rome-particles" aria-hidden="true" hidden></canvas>
-      </div>
-      <figcaption><span>Via di Santa Maria Ausiliatrice, Rome — a view inspired by the 1950s.</span><button id="replay-drawing" type="button" hidden>Replay drawing</button></figcaption>
-      <details class="art-credit"><summary>Illustration reference</summary><p>A pointillist interpretation inspired by a <a href="https://www.romasparita.eu/foto-roma-sparita/1768/via-di-santa-maria-ausiliatrice">historical view of Via di Santa Maria Ausiliatrice</a>, catalogued by Roma Sparita as dating from the 1950s–1960s. An artistic reinterpretation of my neighbourhood in daylight and colour.</p></details>
-    </figure>
   </main>
   <footer><a href="mailto:gzingrillo@ethz.ch">gzingrillo@ethz.ch</a><span>Updated December 2026</span></footer>
 </div>

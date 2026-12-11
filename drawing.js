@@ -8,9 +8,29 @@
   if (!image || !canvas || !replay || !figure || !window.IntersectionObserver || reduceMotion.matches) return;
   const context = canvas.getContext('2d');
   if (!context) return;
+  const stage = figure.querySelector('.drawing-stage');
+  if (!stage) return;
   let points = [];
   let frame = 0;
   let running = false;
+  let ready = false;
+  let hasPlayed = false;
+  let startTimer;
+
+  function isVisible() {
+    const rect = stage.getBoundingClientRect();
+    const width = Math.max(0, Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0));
+    const height = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+    return rect.width > 0 && rect.height > 0 && width * height / (rect.width * rect.height) >= .65;
+  }
+
+  function queueAutomaticPlay() {
+    clearTimeout(startTimer);
+    if (!ready || hasPlayed || document.hidden || reduceMotion.matches || !isVisible()) return;
+    startTimer = setTimeout(() => {
+      if (!hasPlayed) play();
+    }, 200);
+  }
 
   function finish() {
     cancelAnimationFrame(frame);
@@ -18,11 +38,15 @@
     figure.classList.remove('is-drawing');
     canvas.hidden = true;
     replay.disabled = false;
+    if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
   function play() {
-    if (running || reduceMotion.matches || document.hidden) return;
+    if (!ready || running || reduceMotion.matches || document.hidden || !isVisible()) return;
+    clearTimeout(startTimer);
+    hasPlayed = true;
     running = true;
+    figure.dataset.animationState = 'playing';
     replay.disabled = true;
     canvas.hidden = false;
     figure.classList.add('is-drawing');
@@ -86,20 +110,34 @@
           });
         }
       }
+      ready = true;
+      figure.dataset.animationState = 'ready';
       replay.hidden = false;
       replay.addEventListener('click', play);
       const observer = new IntersectionObserver((entries) => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect();
-          play();
+        const visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .65);
+        if (visible) queueAutomaticPlay();
+        else {
+          clearTimeout(startTimer);
+          if (running) { hasPlayed = false; finish(); }
         }
-      }, { threshold: .3 });
-      observer.observe(figure);
+      }, { threshold: [0, .65] });
+      observer.observe(stage);
       reduceMotion.addEventListener('change', () => {
-        if (reduceMotion.matches) { finish(); replay.hidden = true; }
+        if (reduceMotion.matches) {
+          clearTimeout(startTimer);
+          finish();
+          replay.hidden = true;
+        } else {
+          replay.hidden = false;
+          queueAutomaticPlay();
+        }
       });
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && running) finish();
+        if (document.hidden) {
+          clearTimeout(startTimer);
+          if (running) { hasPlayed = false; finish(); }
+        } else queueAutomaticPlay();
       });
     } catch {
       // The static illustration remains available if decoding or sampling fails.

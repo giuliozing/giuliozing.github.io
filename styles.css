@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("assets/fonts/libre-baskerville-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --ink: #232323;
@@ -19,7 +26,7 @@ p { margin: 0 0 13px; }
 .skip { position: absolute; top: -100px; left: 16px; background: #fff; padding: 8px 12px; }
 .skip:focus { top: 12px; }
 .masthead { padding-bottom: 0; }
-h1 { margin: 0 0 8px; font: 400 clamp(48px, 7.4vw, 76px)/1.07 "Times New Roman", Times, serif; letter-spacing: -2.8px; }
+h1 { margin: 0 0 8px; font: 400 clamp(48px, 7.4vw, 76px)/1.07 "Libre Baskerville", Georgia, serif; letter-spacing: -1.5px; }
 .affiliation { color: var(--muted); font-size: 16px; margin: 15px 0; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 7px 25px; font-size: 15px; padding-bottom: 23px; border-bottom: 1px solid var(--line); }
 .profile-links a { text-decoration: none; }
@@ -82,7 +89,7 @@ footer a { color: var(--muted); }
 .home-illustration figcaption { margin-top: 7px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 600px) {
   .page { padding: 28px 23px 23px; }
-  h1 { font-size: clamp(43px, 10vw, 60px); letter-spacing: -1.7px; }
+  h1 { font-size: clamp(35px, 10vw, 60px); letter-spacing: -1px; }
   .profile-links { gap: 8px 20px; }
   section { margin-top: 31px; }
   .intro { font-size: 17px; }

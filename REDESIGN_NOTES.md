@@ -1,71 +1,53 @@
-# Proposta per il sito personale
+# Sito personale
 
-La correzione della media UniPi a **29.41/30** è già su `main`.
-Questo branch contiene una proposta del nuovo sito, con la veduta di Roma,
-il CV allegato dall'autore e dodici news da selezionare insieme.
+## Layout
 
-## Impostazione
-
-- Nome e titoli in Times New Roman; testo in Arial. Nessun font da scaricare.
-- Nome, affiliazione, contatti e CV subito visibili.
-- Bio e background brevi, seguiti da News, Publications, Selected code e Outside research.
-- Cinque notizie visibili; altre sette in un archivio espandibile, senza riquadro con scorrimento interno.
-- Pubblicazioni con immagini esistenti, autori e link; abstract espandibili.
+- Nome e titoli in Times New Roman; testo in Arial, senza font esterni.
+- Bio e background brevi, News, Publications, Selected code e Outside research.
+- Cinque news visibili e altre sette espandibili.
+- Pubblicazioni con figure, autori, abstract espandibili, link ai paper e agli eventi.
+- Link diretto al CV PDF fornito dall’autore.
 - Intro a schermo intero rimossa.
-- CV PDF fornito dall'autore, collegato direttamente dalla home.
-- Veduta puntinista di Santa Maria Ausiliatrice con un'animazione di 1,5 secondi, avviata una volta quando l'immagine entra nella parte visibile della pagina, e pulsante per ripeterla.
-- Alternativa statica senza JavaScript e con la preferenza di movimento ridotto.
-- Outside research aggiornato con jogging e ciclismo, oltre a politica e rappresentanza.
-- Collaborazione con Northeastern descritta al passato, in accordo con il CV aggiornato (conclusa a giugno 2026).
+- Outside research: politica, rappresentanza, jogging e bicicletta.
+- Media UniPi corretta a 29.41/30.
 
-## Dodici news proposte
+## News e fonti
 
-Sono ricavate dal sito precedente. La data di accettazione del workshop e i mesi
-di pubblicazione/presentazione non erano specificati: per quelle voci viene
-mostrato solo l'anno. Prima della versione finale vanno selezionate insieme
-all'autore e aggiornate con eventuali date più precise.
-
-| Data documentata | Proposta |
+| Data | Notizia |
 | --- | --- |
-| 2026 | Accettazione del paper sulla sicurezza dei computer-use agents ad Agents in the Wild, NeurIPS 2026 |
-| Settembre 2026 | Inizio della visita di ricerca al MIT |
-| Settembre 2026 | Inizio come teaching assistant di Big Data a ETH |
-| Agosto 2026 | Partecipazione alla CMMRS a Saarbrücken |
-| Giugno 2026 | Inizio della visita di ricerca a Cambridge |
-| 2026 | Pubblicazione del lavoro sulla rilevazione di attacchi DDoS avversari a EuCNC |
-| Febbraio 2026 | Inizio della collaborazione con il Torr Vision Lab di Oxford |
-| Dicembre 2025 | Inizio della collaborazione con il Mentis Group di Northeastern |
-| Dicembre 2025 | Diploma della Scuola Superiore Sant’Anna con 100/100 e lode |
-| Settembre 2025 | Inizio del master in Computer Science a ETH |
-| Luglio 2025 | Laurea a Pisa con 110/110 e lode e Medaglia di Eccellenza |
-| 2025 | Presentazione a OECC/PSC a Sapporo con borsa di studio |
+| Ottobre 2026 | Annuncio del preprint e dell’accettazione ad Agents in the Wild, NeurIPS 2026 |
+| Settembre 2026 | Visita di ricerca al MIT |
+| Settembre 2026 | Teaching assistant di Big Data a ETH |
+| Agosto 2026 | CMMRS a Saarbrücken |
+| Giugno 2026 | Visita di ricerca a Cambridge |
+| Giugno 2026 | Presentazione a EuCNC & 6G Summit, Málaga |
+| Febbraio 2026 | Collaborazione con il Torr Vision Lab di Oxford |
+| Dicembre 2025 | Collaborazione con il Mentis Group di Northeastern |
+| Dicembre 2025 | Diploma Sant’Anna con 100/100 e lode |
+| Dicembre 2025 | Medaglia di Eccellenza UniPi, distinta dalla laurea di luglio |
+| Settembre 2025 | Inizio del master a ETH |
+| Giugno 2025 | Presentazione a OECC/PSC, Sapporo |
 
-## Da definire
-
-Rivedere con l'autore la selezione delle dodici news e aggiungere eventuali
-mesi più precisi per le voci che riportano solo l'anno.
-
-Lingua inglese, combinazione Times New Roman / Arial, Santa Maria Ausiliatrice,
-jogging e bicicletta sono stati confermati dall'autore.
+- OECC/PSC: https://www.oeccpsc2025.org/ (29 giugno – 3 luglio 2025).
+- EuCNC: https://www.eucnc.eu/2026/www.eucnc.eu/index.html (2–5 giugno 2026).
+- Workshop: https://agentwild-workshop.github.io/neurips2026/.
+  Decisioni comunicate il 29 settembre 2026; elenco degli accettati annunciato
+  il 12 ottobre. La news di ottobre annuncia il preprint e l’accettazione,
+  senza attribuire a ottobre la data della decisione.
+- Cerimonia UniPi: https://www.unipi.it/eventi/consegna-delle-medaglie-ai-laureati-con-lode-3/.
+  La data della medaglia è stata confermata dall’autore come dicembre.
 
 ## Illustrazione
 
-`assets/santa-maria-ausiliatrice.png` è un adattamento puntinista creato con AI
-da una fotografia di Livioandronico2013:
-https://commons.wikimedia.org/wiki/File:Santa_maria_ausiliatrice.jpg
+`assets/via-santa-maria-ausiliatrice-color.png` raffigura una reinterpretazione
+puntinista a colori di Via di Santa Maria Ausiliatrice, con i palazzi ai lati e
+la basilica in fondo. La didascalia indica una veduta ispirata agli anni Cinquanta.
 
-Distribuito con attribuzione sotto CC BY-SA 3.0:
-https://creativecommons.org/licenses/by-sa/3.0/
+Il riferimento storico è catalogato da Roma Sparita come anni Cinquanta/Sessanta:
+https://www.romasparita.eu/foto-roma-sparita/1768/via-di-santa-maria-ausiliatrice.
+Il disegno mantiene la prospettiva generale, reinterpretandola in luce diurna
+e a colori; non costituisce una ricostruzione documentaria esatta.
 
-La foto è stata reinterpretata come ritratto architettonico puntinista; sfondo,
-semaforo e cancellata sono stati rimossi. L'attribuzione e la licenza sono
-accessibili anche sotto l'illustrazione nella home.
-
-## Verifiche
-
-- Asset e collegamenti interni presenti; ancore risolte e ID univoci.
-- Dodici news, media corretta in home e CV, intro rimossa.
-- Sintassi JavaScript dell'animazione verificata con `node --check`.
-- `git diff --check` superato.
-- Anteprima visiva non verificata: il servizio di anteprima dell'ambiente
-  non è disponibile (`preview relay unavailable`).
+L’animazione di composizione dei punti dura 1,5 secondi e parte una volta quando
+la veduta entra nella parte visibile della pagina. Include un comando per
+ripeterla, un’alternativa statica senza JavaScript e rispetto del movimento ridotto.

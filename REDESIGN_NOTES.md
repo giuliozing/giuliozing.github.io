@@ -1,8 +1,8 @@
 # Proposta per il sito personale
 
 La correzione della media UniPi a **29.41/30** è già su `main`.
-Questo branch contiene una prima proposta del nuovo sito, da completare con
-la veduta di Roma e la scelta finale dei contenuti.
+Questo branch contiene una proposta del nuovo sito, con la veduta di Roma,
+il CV allegato dall'autore e dodici news da selezionare insieme.
 
 ## Impostazione
 
@@ -12,7 +12,11 @@ la veduta di Roma e la scelta finale dei contenuti.
 - Cinque notizie visibili; altre sette in un archivio espandibile, senza riquadro con scorrimento interno.
 - Pubblicazioni con immagini esistenti, autori e link; abstract espandibili.
 - Intro a schermo intero rimossa.
-- CV HTML stampabile, ricavato dal precedente sito, per mantenere accessibile il percorso completo.
+- CV PDF fornito dall'autore, collegato direttamente dalla home.
+- Veduta puntinista di Santa Maria Ausiliatrice con un'animazione di 1,5 secondi, avviata una volta quando l'immagine entra nella parte visibile della pagina, e pulsante per ripeterla.
+- Alternativa statica senza JavaScript e con la preferenza di movimento ridotto.
+- Outside research aggiornato con jogging e ciclismo, oltre a politica e rappresentanza.
+- Collaborazione con Northeastern descritta al passato, in accordo con il CV aggiornato (conclusa a giugno 2026).
 
 ## Dodici news proposte
 
@@ -38,23 +42,30 @@ all'autore e aggiornate con eventuali date più precise.
 
 ## Da definire
 
-1. Identificare la chiesa: il messaggio riportava “Santa Maria Rosellatrice”.
-   Potrebbe trattarsi di Santa Maria Ausiliatrice oppure Santa Maria Consolatrice;
-   non è stata scelta un'immagine in assenza di conferma.
-2. Veduta in chiusura: proposta puntinista basata su una fotografia del luogo
-   confermato, con breve animazione di composizione e alternativa statica per
-   chi preferisce ridurre il movimento. Non implementata in questa bozza.
-3. Confermare la lingua inglese e la combinazione Times New Roman / Arial.
-4. Integrare il CV aggiornato, se disponibile, al posto della versione HTML
-   ricavata dal sito esistente.
-5. Completare Outside research con interessi indicati dall'autore.
-   La bozza usa solo politica, rappresentanza e attività già presenti nel sito.
+Rivedere con l'autore la selezione delle dodici news e aggiungere eventuali
+mesi più precisi per le voci che riportano solo l'anno.
+
+Lingua inglese, combinazione Times New Roman / Arial, Santa Maria Ausiliatrice,
+jogging e bicicletta sono stati confermati dall'autore.
+
+## Illustrazione
+
+`assets/santa-maria-ausiliatrice.png` è un adattamento puntinista creato con AI
+da una fotografia di Livioandronico2013:
+https://commons.wikimedia.org/wiki/File:Santa_maria_ausiliatrice.jpg
+
+Distribuito con attribuzione sotto CC BY-SA 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+
+La foto è stata reinterpretata come ritratto architettonico puntinista; sfondo,
+semaforo e cancellata sono stati rimossi. L'attribuzione e la licenza sono
+accessibili anche sotto l'illustrazione nella home.
 
 ## Verifiche
 
 - Asset e collegamenti interni presenti; ancore risolte e ID univoci.
 - Dodici news, media corretta in home e CV, intro rimossa.
-- Sintassi JavaScript del comando di stampa verificata con `node --check`.
+- Sintassi JavaScript dell'animazione verificata con `node --check`.
 - `git diff --check` superato.
 - Anteprima visiva non verificata: il servizio di anteprima dell'ambiente
   non è disponibile (`preview relay unavailable`).

@@ -12,8 +12,9 @@
   let ready = false;
   let hasPlayed = false;
   let startTimer;
-  let width, height, cx, cy;
-  let mask, maskContext, maskPixels, arrival;
+  let width, height;
+  let layers, base, baseContext, basePixels;
+  let mask, maskContext, maskPixels, detail, detailContext;
 
   const clamp = (value) => Math.max(0, Math.min(1, value));
   const smooth = (value) => {
@@ -56,207 +57,210 @@
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
-  // One continuous circular ivy spiral, growing outwards from the seed.
-  // The image itself supplies the colours; there is no reflected geometry.
-  function buildArrivalField(w, h) {
-    const branch = new Float32Array(w * h).fill(Infinity);
-    const infill = new Float32Array(w * h).fill(Infinity);
-    const mx = (w - 1) / 2;
-    const my = (h - 1) / 2;
-    const scale = w / 450;
-
-    function plant(x, y, time) {
-      const px = Math.round(x);
-      const py = Math.round(y);
-      if (px < 0 || px >= w || py < 0 || py >= h) return;
-      const i = py * w + px;
-      branch[i] = Math.min(branch[i], time);
-      // The spaces between branches develop later, rather than following
-      // the leading edge of a circular wipe.
-      infill[i] = Math.min(infill[i], .58 + time * .23);
-    }
-
-    function trace(curve, start, duration, samples) {
-      for (let i = 0; i <= samples; i++) {
-        const t = i / samples;
-        const p = curve(t);
-        plant(p.x, p.y, start + duration * t);
-      }
-    }
-
-    function cubic(a, b, c, d) {
-      return (t) => {
-        const u = 1 - t;
-        return {
-          x: u*u*u*a.x + 3*u*u*t*b.x + 3*u*t*t*c.x + t*t*t*d.x,
-          y: u*u*u*a.y + 3*u*u*t*b.y + 3*u*t*t*c.y + t*t*t*d.y,
-        };
-      };
-    }
-
-    function offset(p, direction, length) {
-      return {
-        x: p.x + Math.cos(direction) * length,
-        y: p.y + Math.sin(direction) * length,
-      };
-    }
-
-    function heading(curve, t) {
-      const a = curve(Math.max(0, t - .001));
-      const b = curve(Math.min(1, t + .001));
-      return Math.atan2(b.y - a.y, b.x - a.x);
-    }
-
-    // A small stylised, lobed ivy leaf, grown from its petiole to its tip.
-    // The leaf is filled with the illustration itself, not a coloured decal.
-    const leafOutline = [
-      [0, 0], [.13, -.20], [.11, -.46], [.28, -.41],
-      [.43, -.60], [.55, -.34], [.73, -.28], [1, 0],
-      [.73, .28], [.55, .34], [.43, .60], [.28, .41],
-      [.11, .46], [.13, .20],
-    ];
-    function insideLeaf(x, y) {
-      let inside = false;
-      for (let i = 0, j = leafOutline.length - 1; i < leafOutline.length; j = i++) {
-        const [ax, ay] = leafOutline[i];
-        const [bx, by] = leafOutline[j];
-        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) {
-          inside = !inside;
+  // A small separable blur gives us the broad pigments and the actual
+  // architectural contours from the decoded pointillist illustration.
+  function blur(source, w, h, radius, channels = 1) {
+    const horizontal = new Float32Array(source.length);
+    const out = new Float32Array(source.length);
+    const span = 2 * radius + 1;
+    for (let y = 0; y < h; y++) {
+      for (let c = 0; c < channels; c++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) {
+          sum += source[(y * w + Math.max(0, Math.min(w - 1, k))) * channels + c];
         }
-      }
-      return inside;
-    }
-
-    function growLeaf(origin, direction, length, start) {
-      const stemLength = length * .35;
-      const base = offset(origin, direction, stemLength);
-      trace(cubic(
-        origin,
-        offset(origin, direction - .23, stemLength * .32),
-        offset(base, direction + Math.PI, stemLength * .26),
-        base,
-      ), start, .035, 72);
-
-      const cos = Math.cos(direction);
-      const sin = Math.sin(direction);
-      for (let x = 0; x <= length; x += .65 * scale) {
-        for (let y = -length * .6; y <= length * .6; y += .65 * scale) {
-          if (!insideLeaf(x / length, y / length)) continue;
-          const px = base.x + x * cos - y * sin;
-          const py = base.y + x * sin + y * cos;
-          plant(px, py, start + .035 + .075 * x / length + .015 * Math.abs(y / length));
-        }
-      }
-    }
-
-    // An Archimedean spiral has a constant spacing between successive
-    // turns. Only its radius increases: no mirrored copies or side spirals.
-    const turns = 2.4;
-    const reach = .48 * w;
-    const sweep = 2 * Math.PI * turns;
-    const spiral = (t) => {
-      const radius = reach * t;
-      const theta = sweep * (t - 1);
-      return {
-        x: mx + Math.cos(theta) * radius,
-        y: my + Math.sin(theta) * radius,
-      };
-    };
-
-    plant(mx, my, 0);
-    trace(spiral, 0, .64, 2800);
-
-    // Space leaves by distance along the same stem, rather than at equal
-    // angles. They naturally alternate sides without forming mirror axes.
-    let previous = spiral(0);
-    let distance = 0;
-    let leafIndex = 0;
-    for (let n = 1; n <= 2000; n++) {
-      const t = n / 2000;
-      const p = spiral(t);
-      distance += Math.hypot(p.x - previous.x, p.y - previous.y);
-      previous = p;
-      const spacing = (31 + 23 * t) * scale;
-      if (t < .115 || distance < spacing) continue;
-      distance = 0;
-      const side = leafIndex++ % 2 === 0 ? 1 : -1;
-      const length = (9 + 17 * Math.sqrt(t)) * scale;
-      const direction = heading(spiral, t) + side * 1.10;
-      growLeaf(p, direction, length, .64 * t + .012);
-    }
-
-    // Propagate from the ornamental paths with an eight-neighbour
-    // distance transform. The first traces stay fine; a lower, delayed
-    // cost develops the rest of the picture.
-    function propagate(field, cost) {
-      const diagonal = cost * Math.SQRT2;
-      for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const i = y * w + x;
-          let v = field[i];
-          if (x > 0) v = Math.min(v, field[i - 1] + cost);
-          if (y > 0) {
-            v = Math.min(v, field[i - w] + cost);
-            if (x > 0) v = Math.min(v, field[i - w - 1] + diagonal);
-            if (x < w - 1) v = Math.min(v, field[i - w + 1] + diagonal);
-          }
-          field[i] = v;
-        }
-      }
-      for (let y = h - 1; y >= 0; y--) {
-        for (let x = w - 1; x >= 0; x--) {
-          const i = y * w + x;
-          let v = field[i];
-          if (x < w - 1) v = Math.min(v, field[i + 1] + cost);
-          if (y < h - 1) {
-            v = Math.min(v, field[i + w] + cost);
-            if (x > 0) v = Math.min(v, field[i + w - 1] + diagonal);
-            if (x < w - 1) v = Math.min(v, field[i + w + 1] + diagonal);
-          }
-          field[i] = v;
+          horizontal[(y * w + x) * channels + c] = sum / span;
+          const enter = Math.min(w - 1, x + radius + 1);
+          const leave = Math.max(0, x - radius);
+          sum += source[(y * w + enter) * channels + c] - source[(y * w + leave) * channels + c];
         }
       }
     }
+    for (let x = 0; x < w; x++) {
+      for (let c = 0; c < channels; c++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) {
+          sum += horizontal[(Math.max(0, Math.min(h - 1, k)) * w + x) * channels + c];
+        }
+        for (let y = 0; y < h; y++) {
+          out[(y * w + x) * channels + c] = sum / span;
+          const enter = Math.min(h - 1, y + radius + 1);
+          const leave = Math.max(0, y - radius);
+          sum += horizontal[(enter * w + x) * channels + c] - horizontal[(leave * w + x) * channels + c];
+        }
+      }
+    }
+    return out;
+  }
 
-    propagate(branch, .095 / scale);
-    propagate(infill, .0075 / scale);
-    let last = 0;
+  function grainAt(x, y) {
+    const hsh = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263);
+    return (Math.imul(hsh ^ (hsh >>> 13), 1274126177) >>> 0) / 4294967296;
+  }
+
+  // The paths determine the order in which the sketch appears, not its
+  // visible lines. All visible contours are calculated from the source image.
+  // Guide coordinates follow the roofs, basilica, facades and kerbs of the
+  // original 1536 x 1024 illustration.
+  function sketchTiming(w, h) {
+    const field = new Float32Array(w * h).fill(Infinity);
+    function path(points, start, duration) {
+      const converted = points.map(([x, y]) => [x * (w - 1) / 1536, y * (h - 1) / 1024]);
+      const segments = converted.slice(1).map((p, i) => Math.hypot(p[0] - converted[i][0], p[1] - converted[i][1]));
+      const length = segments.reduce((a, b) => a + b, 0) || 1;
+      let travelled = 0;
+      for (let i = 0; i < segments.length; i++) {
+        const a = converted[i];
+        const b = converted[i + 1];
+        const steps = Math.max(1, Math.ceil(segments[i] * 2));
+        for (let j = 0; j <= steps; j++) {
+          const t = j / steps;
+          const x = Math.round(a[0] + (b[0] - a[0]) * t);
+          const y = Math.round(a[1] + (b[1] - a[1]) * t);
+          if (x < 0 || y < 0 || x >= w || y >= h) continue;
+          const index = y * w + x;
+          const time = start + duration * (travelled + segments[i] * t) / length;
+          field[index] = Math.min(field[index], time);
+        }
+        travelled += segments[i];
+      }
+    }
+
+    path([[925, 534], [894, 554], [871, 565], [876, 626], [924, 646], [976, 625], [976, 559], [925, 534]], 0, .079);
+    path([[882, 602], [883, 479], [896, 507], [896, 588]], .023, .06);
+    path([[964, 603], [964, 479], [976, 505], [976, 588]], .032, .055);
+    path([[872, 551], [847, 517], [830, 475], [801, 443], [778, 413], [764, 389], [717, 365], [650, 290], [616, 279], [586, 184], [524, 140], [476, 142], [484, 111], [443, 68]], .014, .135);
+    path([[978, 552], [1001, 510], [1018, 466], [1042, 413], [1066, 384], [1061, 336], [1092, 286], [1154, 239], [1127, 207], [1176, 91], [1230, 94], [1266, 45]], .025, .14);
+    path([[892, 694], [808, 730], [654, 793], [440, 877], [253, 945]], .039, .135);
+    path([[948, 694], [989, 755], [1036, 820], [1169, 949]], .049, .133);
+    path([[869, 680], [751, 651], [610, 607], [387, 548], [87, 487]], .059, .143);
+    path([[985, 678], [1021, 654], [1120, 623], [1246, 569], [1414, 511]], .067, .144);
+    path([[301, 845], [303, 400], [329, 357], [366, 381]], .125, .087);
+    path([[1237, 100], [1237, 615], [1375, 808]], .118, .094);
+
+    // Advance a soft front away from each construction line, revealing
+    // windows and other secondary contours only a moment after the structure.
+    const cost = .0018 * 600 / w;
+    const diagonal = cost * Math.SQRT2;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const i = y * w + x;
-        // A tiny grain softens the mask edge, matching the stippled image.
-        const hsh = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263);
-        const grain = ((Math.imul(hsh ^ (hsh >>> 13), 1274126177) >>> 0) / 4294967296 - .5) * .022;
-        branch[i] = Math.max(0, Math.min(branch[i], infill[i]) + grain);
-        last = Math.max(last, branch[i]);
+        let v = field[i];
+        if (x) v = Math.min(v, field[i - 1] + cost);
+        if (y) {
+          v = Math.min(v, field[i - w] + cost);
+          if (x) v = Math.min(v, field[i - w - 1] + diagonal);
+          if (x < w - 1) v = Math.min(v, field[i - w + 1] + diagonal);
+        }
+        field[i] = v;
       }
     }
-    for (let i = 0; i < branch.length; i++) branch[i] = last > 0 ? .925 * branch[i] / last : 0;
-    return branch;
+    for (let y = h - 1; y >= 0; y--) {
+      for (let x = w - 1; x >= 0; x--) {
+        const i = y * w + x;
+        let v = field[i];
+        if (x < w - 1) v = Math.min(v, field[i + 1] + cost);
+        if (y < h - 1) {
+          v = Math.min(v, field[i + w] + cost);
+          if (x) v = Math.min(v, field[i + w - 1] + diagonal);
+          if (x < w - 1) v = Math.min(v, field[i + w + 1] + diagonal);
+        }
+        field[i] = Math.min(.29, v);
+      }
+    }
+    return field;
+  }
+
+  function buildPaintingLayers(source, w, h) {
+    const size = w * h;
+    const rgb = new Float32Array(size * 3);
+    const luma = new Float32Array(size);
+    for (let i = 0; i < size; i++) {
+      const r = source[i * 4], g = source[i * 4 + 1], b = source[i * 4 + 2];
+      rgb[i * 3] = r;
+      rgb[i * 3 + 1] = g;
+      rgb[i * 3 + 2] = b;
+      luma[i] = .299 * r + .587 * g + .114 * b;
+    }
+    const fine = blur(luma, w, h, 1);
+    const medium = blur(fine, w, h, 3);
+    const broad = blur(medium, w, h, 4);
+    const pigments = blur(blur(rgb, w, h, 4, 3), w, h, 3, 3);
+    const pigmentGrain = blur(rgb, w, h, 1, 3);
+    for (let i = 0; i < pigments.length; i++) pigments[i] = .76 * pigments[i] + .24 * pigmentGrain[i];
+    const sketchAt = sketchTiming(w, h);
+    const pencil = new Float32Array(size);
+    const washAt = new Float32Array(size);
+    const detailAt = new Float32Array(size);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const left = y * w + Math.max(0, x - 1);
+        const right = y * w + Math.min(w - 1, x + 1);
+        const up = Math.max(0, y - 1) * w + x;
+        const down = Math.min(h - 1, y + 1) * w + x;
+        const ridge = Math.max(0, medium[i] - fine[i]);
+        const structure = Math.hypot(medium[right] - medium[left], medium[down] - medium[up]);
+        const broadRidge = Math.max(0, broad[i] - medium[i]);
+        const grain = grainAt(x, y);
+        pencil[i] = clamp(
+          .57 * smooth((ridge - 2.6) / 22) +
+          .23 * smooth((structure - 2.1) / 15) +
+          .10 * smooth((broadRidge - 3) / 22)
+        ) * (.86 + .14 * grain);
+        sketchAt[i] = Math.max(0, sketchAt[i] + (grain - .5) * .013);
+
+        const r = pigments[i * 3], g = pigments[i * 3 + 1], b = pigments[i * 3 + 2];
+        const xx = x / w, yy = y / h;
+        const warmth = smooth((r - b - 3) / 38);
+        const green = smooth((g - b - 7) / 23) * smooth((g - r + 18) / 27);
+        const sky = smooth((b - r + 2) / 22) * (1 - smooth((yy - .46) / .20));
+        const road = smooth((yy - .61) / .31) * (1 - smooth((Math.abs(xx - .58) - .13) / .29));
+        const brush = clamp(.50 + .25 * Math.sin(x * .045 + y * .025) + .20 * Math.sin(y * .071 - x * .027));
+        washAt[i] = .255 + .065 * (1 - warmth) + .07 * green + .065 * road -
+          .055 * sky + .075 * brush + .038 * sketchAt[i] / .29;
+        // The small value variation makes the final pigment texture appear
+        // in place, rather than via a flat opacity transition.
+        detailAt[i] = Math.min(.815, Math.max(.49, washAt[i] + .18) + .07 * brush + .105 * grain);
+      }
+    }
+    return { pigments, pencil, sketchAt, washAt, detailAt };
+  }
+
+  function paintFrame(progress, layer, baseData, detailData) {
+    const { pigments, pencil, sketchAt, washAt, detailAt } = layer;
+    const pencilFade = 1 - smooth((progress - .43) / .34);
+    for (let i = 0; i < pencil.length; i++) {
+      const wash = smooth((progress - washAt[i]) / .19) * .81;
+      const line = pencil[i] * smooth((progress - sketchAt[i]) / .080) * pencilFade;
+      const k = i * 4;
+      const p = i * 3;
+      // Warm graphite/sepia on white paper; the wash sits under the sketch.
+      baseData[k] = (255 - (255 - pigments[p]) * wash) * (1 - line) + 109 * line;
+      baseData[k + 1] = (255 - (255 - pigments[p + 1]) * wash) * (1 - line) + 98 * line;
+      baseData[k + 2] = (255 - (255 - pigments[p + 2]) * wash) * (1 - line) + 87 * line;
+      baseData[k + 3] = 255;
+      detailData[k + 3] = Math.round(255 * smooth((progress - detailAt[i]) / .17));
+    }
   }
 
   function drawPainting(progress) {
-    const data = maskPixels.data;
-    const feather = .06;
-    for (let i = 0; i < arrival.length; i++) {
-      data[i * 4 + 3] = Math.round(255 * smooth((progress - arrival[i]) / feather));
+    if (progress >= 1) {
+      context.drawImage(image, 0, 0, width, height);
+      return;
     }
+    paintFrame(progress, layers, basePixels.data, maskPixels.data);
+    baseContext.putImageData(basePixels, 0, 0);
+    context.drawImage(base, 0, 0, width, height);
+    if (progress < .49) return;
     maskContext.putImageData(maskPixels, 0, 0);
-    context.drawImage(image, 0, 0, width, height);
-    context.globalCompositeOperation = 'destination-in';
-    context.drawImage(mask, 0, 0, width, height);
-    context.globalCompositeOperation = 'source-over';
-  }
-
-  function drawSeed(elapsed, fade = 1) {
-    if (fade <= 0) return;
-    const pulse = .5 - .5 * Math.cos(elapsed / 360 * Math.PI * 2);
-    context.globalAlpha = fade;
-    context.fillStyle = 'rgb(112, 78, 53)';
-    context.beginPath();
-    context.arc(cx, cy, 2.2 + 2.2 * pulse, 0, Math.PI * 2);
-    context.fill();
-    context.globalAlpha = 1;
+    detailContext.clearRect(0, 0, detail.width, detail.height);
+    detailContext.drawImage(image, 0, 0, detail.width, detail.height);
+    detailContext.globalCompositeOperation = 'destination-in';
+    detailContext.drawImage(mask, 0, 0, detail.width, detail.height);
+    detailContext.globalCompositeOperation = 'source-over';
+    context.drawImage(detail, 0, 0, width, height);
   }
 
   function play() {
@@ -270,21 +274,12 @@
     canvas.hidden = false;
     figure.classList.add('is-drawing');
     let start;
-    const pulseDuration = 360;
-    const growthDuration = 2000;
-    const total = pulseDuration + growthDuration;
+    const total = 3400;
     const draw = (now) => {
       if (start === undefined) start = now;
       const elapsed = Math.min(total, now - start);
       context.clearRect(0, 0, width, height);
-
-      if (elapsed < pulseDuration) {
-        drawSeed(elapsed);
-      } else {
-        const progress = (elapsed - pulseDuration) / growthDuration;
-        drawPainting(progress);
-        drawSeed(elapsed, 1 - smooth(progress / .10));
-      }
+      drawPainting(elapsed / total);
 
       if (elapsed < total) frame = requestAnimationFrame(draw);
       else finish();
@@ -307,25 +302,34 @@
         return;
       }
 
-      // Build the reveal only once the original image has decoded. The
-      // lightweight mask reveals native-resolution image pixels directly.
+      // Build all layers only after the full-resolution image has decoded.
+      // The final layer uses the actual native-resolution image pixels.
       canvas.width = image.naturalWidth;
       canvas.height = image.naturalHeight;
       width = 900;
       height = Math.round(width * image.naturalHeight / image.naturalWidth);
-      cx = width / 2;
-      cy = height / 2;
       context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      base = document.createElement('canvas');
+      base.width = 600;
+      base.height = Math.round(base.width * image.naturalHeight / image.naturalWidth);
+      baseContext = base.getContext('2d', { willReadFrequently: true });
       mask = document.createElement('canvas');
-      mask.width = 450;
-      mask.height = Math.round(mask.width * image.naturalHeight / image.naturalWidth);
+      mask.width = base.width;
+      mask.height = base.height;
       maskContext = mask.getContext('2d');
-      if (!maskContext) {
+      detail = document.createElement('canvas');
+      detail.width = canvas.width;
+      detail.height = canvas.height;
+      detailContext = detail.getContext('2d');
+      if (!baseContext || !maskContext || !detailContext) {
         revealStaticImage();
         return;
       }
+      baseContext.drawImage(image, 0, 0, base.width, base.height);
+      const source = baseContext.getImageData(0, 0, base.width, base.height);
+      layers = buildPaintingLayers(source.data, base.width, base.height);
+      basePixels = baseContext.createImageData(base.width, base.height);
       maskPixels = maskContext.createImageData(mask.width, mask.height);
-      arrival = buildArrivalField(mask.width, mask.height);
       ready = true;
       figure.dataset.animationState = 'ready';
 

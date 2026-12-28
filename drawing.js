@@ -56,8 +56,8 @@
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
-  // An ordered, mirrored fan of perspective lines and gently arched bays
-  // evokes the architecture of the street rather than an organic vine.
+  // A mirrored vegetal frieze: rounded scrolls, tendrils and ivy leaves.
+  // Only original image pixels are revealed by the ornamental field.
   function buildArrivalField(w, h) {
     const branch = new Float32Array(w * h).fill(Infinity);
     const infill = new Float32Array(w * h).fill(Infinity);
@@ -73,7 +73,7 @@
       branch[i] = Math.min(branch[i], time);
       // The spaces between branches develop later, rather than following
       // the leading edge of a circular wipe.
-      infill[i] = Math.min(infill[i], .32 + time * .46);
+      infill[i] = Math.min(infill[i], .38 + time * .44);
     }
 
     function trace(curve, start, duration, samples) {
@@ -94,56 +94,117 @@
       };
     }
 
-    const root = { x: mx, y: my };
-    plant(mx, my, 0);
+    const root = { x: 0, y: 0 };
 
-    // All the lines share the same vanishing point. In each half of the
-    // drawing they open along the cornice, horizon and pavement, following
-    // the composition of a street in perspective.
-    for (const side of [-1, 1]) {
-      const point = (x, y) => ({
-        x: mx + side * x * mx,
-        y: my + y * my,
-      });
+    // The local right half of the design is reflected into the left half.
+    // This gives the scrollwork the balance of a classical carved frieze.
+    function localTrace(curve, side, start, duration, samples) {
+      trace((t) => {
+        const p = curve(t);
+        return { x: mx + side * p.x, y: my + p.y };
+      }, start, duration, samples);
+    }
 
-      const spine = cubic(root, point(.26, 0), point(.68, 0), point(1.05, 0));
-      const upper = cubic(root, point(.22, -.14), point(.60, -.78), point(1.06, -.99));
-      const lower = cubic(root, point(.24, .12), point(.66, .64), point(1.06, .94));
-      trace(spine, 0, .46, 500);
-      trace(upper, .02, .50, 500);
-      trace(lower, .02, .50, 500);
+    function offset(p, direction, length) {
+      return {
+        x: p.x + Math.cos(direction) * length,
+        y: p.y + Math.sin(direction) * length,
+      };
+    }
 
-      // Three ordered architectural bays on each side. Their spacing
-      // increases towards the foreground, as in a row of arcades.
-      for (const t of [.29, .51, .76]) {
-        const origin = spine(t);
-        const outerT = Math.min(1, t + .13);
-        const top = upper(outerT);
-        const bottom = lower(outerT);
-        for (const end of [top, bottom]) {
-          const dx = end.x - origin.x;
-          const dy = end.y - origin.y;
-          const arch = cubic(
-            origin,
-            { x: origin.x + dx * .72, y: origin.y + dy * .04 },
-            { x: end.x - dx * .10, y: end.y - dy * .56 },
-            end,
-          );
-          trace(arch, .46 * t + .025, .14, 220);
+    function heading(curve, t) {
+      const a = curve(Math.max(0, t - .003));
+      const b = curve(Math.min(1, t + .003));
+      return Math.atan2(b.y - a.y, b.x - a.x);
+    }
+
+    // A continuous tapered volute, with the tangent matching its stem.
+    function scroll(origin, direction, turn, radius) {
+      const theta = direction - turn * Math.PI / 2;
+      const center = offset(origin, theta + Math.PI, radius);
+      return (t) => {
+        const r = radius * (.09 + .91 * Math.pow(1 - t, 1.10));
+        return offset(center, theta + turn * Math.PI * 1.75 * t, r);
+      };
+    }
+
+    // A small stylised, lobed ivy leaf, grown from its petiole to its tip.
+    // The leaf is filled with the illustration itself, not a coloured decal.
+    const leafOutline = [
+      [0, 0], [.13, -.20], [.11, -.46], [.28, -.41],
+      [.43, -.60], [.55, -.34], [.73, -.28], [1, 0],
+      [.73, .28], [.55, .34], [.43, .60], [.28, .41],
+      [.11, .46], [.13, .20],
+    ];
+    function insideLeaf(x, y) {
+      let inside = false;
+      for (let i = 0, j = leafOutline.length - 1; i < leafOutline.length; j = i++) {
+        const [ax, ay] = leafOutline[i];
+        const [bx, by] = leafOutline[j];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    function growLeaf(origin, direction, length, side, start) {
+      const stemLength = length * .35;
+      const base = offset(origin, direction, stemLength);
+      localTrace(cubic(
+        origin,
+        offset(origin, direction - .23, stemLength * .32),
+        offset(base, direction + Math.PI, stemLength * .26),
+        base,
+      ), side, start, .045, 72);
+
+      const cos = Math.cos(direction);
+      const sin = Math.sin(direction);
+      for (let x = 0; x <= length; x += .65 * scale) {
+        for (let y = -length * .6; y <= length * .6; y += .65 * scale) {
+          if (!insideLeaf(x / length, y / length)) continue;
+          const px = base.x + x * cos - y * sin;
+          const py = base.y + x * sin + y * cos;
+          plant(mx + side * px, my + py, start + .045 + .09 * x / length + .018 * Math.abs(y / length));
         }
       }
     }
 
-    // Let the street itself develop from the vanishing point after
-    // the facades begin emerging, without another visible branch.
-    for (let y = Math.round(my); y < h; y++) {
-      const t = (y - my) / Math.max(1, my);
-      const x = Math.round(mx + .025 * w * t);
-      const i = y * w + x;
-      infill[i] = Math.min(infill[i], .44 + .35 * t);
+    plant(mx, my, 0);
+    for (const side of [-1, 1]) {
+      for (const vertical of [-1, 1]) {
+        const stem = cubic(
+          root,
+          { x: .20 * mx, y: vertical * .03 * my },
+          { x: .41 * mx, y: vertical * .82 * my },
+          { x: .82 * mx, y: vertical * .60 * my },
+        );
+        const delay = vertical === 1 ? .018 : 0;
+        localTrace(stem, side, delay, .39, 510);
+
+        // A pair of rounded ivy leaves at each level, without sharp,
+        // irregular offshoots. The outer leaf is a little larger.
+        for (const [t, sign, size] of [
+          [.20, vertical, 24],
+          [.43, -vertical, 30],
+          [.69, vertical, 34],
+        ]) {
+          growLeaf(stem(t), heading(stem, t) + sign * .95, size * scale, side, delay + .39 * t + .018);
+        }
+
+        // Rounded scroll at the end of each main vine.
+        const end = stem(1);
+        localTrace(scroll(end, heading(stem, 1), -vertical, 31 * scale),
+          side, delay + .39, .17, 300);
+
+        // A smaller, inward-facing volute between the paired vines.
+        const fork = .54;
+        localTrace(scroll(stem(fork), heading(stem, fork) - vertical * .50, -vertical, 21 * scale),
+          side, delay + .39 * fork + .018, .16, 200);
+      }
     }
 
-    // Propagate from the architectural paths with an eight-neighbour
+    // Propagate from the ornamental paths with an eight-neighbour
     // distance transform. The first traces stay fine; a lower, delayed
     // cost develops the rest of the picture.
     function propagate(field, cost) {
@@ -176,8 +237,8 @@
       }
     }
 
-    propagate(branch, .045 / scale);
-    propagate(infill, .0080 / scale);
+    propagate(branch, .065 / scale);
+    propagate(infill, .0070 / scale);
     let last = 0;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -195,7 +256,7 @@
 
   function drawPainting(progress) {
     const data = maskPixels.data;
-    const feather = .065;
+    const feather = .06;
     for (let i = 0; i < arrival.length; i++) {
       data[i * 4 + 3] = Math.round(255 * smooth((progress - arrival[i]) / feather));
     }
@@ -229,7 +290,7 @@
     figure.classList.add('is-drawing');
     let start;
     const pulseDuration = 360;
-    const growthDuration = 1580;
+    const growthDuration = 1840;
     const total = pulseDuration + growthDuration;
     const draw = (now) => {
       if (start === undefined) start = now;

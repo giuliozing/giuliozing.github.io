@@ -56,15 +56,14 @@
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
-  // Six curved shoots and their smaller offshoots form a delicate arabesque.
-  // The field stores when each pixel is reached by the growing ink.
+  // An ordered, mirrored fan of perspective lines and gently arched bays
+  // evokes the architecture of the street rather than an organic vine.
   function buildArrivalField(w, h) {
     const branch = new Float32Array(w * h).fill(Infinity);
     const infill = new Float32Array(w * h).fill(Infinity);
     const mx = (w - 1) / 2;
     const my = (h - 1) / 2;
     const scale = w / 450;
-    const reach = Math.hypot(mx, my) + 35 * scale;
 
     function plant(x, y, time) {
       const px = Math.round(x);
@@ -74,7 +73,7 @@
       branch[i] = Math.min(branch[i], time);
       // The spaces between branches develop later, rather than following
       // the leading edge of a circular wipe.
-      infill[i] = Math.min(infill[i], .37 + time * .50);
+      infill[i] = Math.min(infill[i], .32 + time * .46);
     }
 
     function trace(curve, start, duration, samples) {
@@ -95,62 +94,58 @@
       };
     }
 
-    const offset = (p, angle, distance) => ({
-      x: p.x + Math.cos(angle) * distance,
-      y: p.y + Math.sin(angle) * distance,
-    });
-
+    const root = { x: mx, y: my };
     plant(mx, my, 0);
-    for (let arm = 0; arm < 6; arm++) {
-      const angle = -Math.PI / 2 + arm * Math.PI / 3;
-      const root = { x: mx, y: my };
-      // Slightly curling stems, with a consistent direction of rotation.
-      const stem = cubic(
-        root,
-        offset(root, angle - .30, reach * .34),
-        offset(root, angle + .47, reach * .71),
-        offset(root, angle + .22, reach),
-      );
-      trace(stem, 0, .51, 640);
 
-      for (const [j, t] of [.18, .38, .58, .77].entries()) {
-        const origin = stem(t);
-        const ahead = stem(t + .012);
-        const tangent = Math.atan2(ahead.y - origin.y, ahead.x - origin.x);
-        for (const side of [-1, 1]) {
-          // Paired offshoots curve outwards like leaves and ornamental vines.
-          const length = (j === 0 ? 46 : j === 1 ? 67 : j === 2 ? 80 : 78) * scale
-            * (side === 1 ? 1 : .83);
-          const direction = tangent + side * (.86 + j * .045);
-          const leaf = cubic(
+    // All the lines share the same vanishing point. In each half of the
+    // drawing they open along the cornice, horizon and pavement, following
+    // the composition of a street in perspective.
+    for (const side of [-1, 1]) {
+      const point = (x, y) => ({
+        x: mx + side * x * mx,
+        y: my + y * my,
+      });
+
+      const spine = cubic(root, point(.26, 0), point(.68, 0), point(1.05, 0));
+      const upper = cubic(root, point(.22, -.14), point(.60, -.78), point(1.06, -.99));
+      const lower = cubic(root, point(.24, .12), point(.66, .64), point(1.06, .94));
+      trace(spine, 0, .46, 500);
+      trace(upper, .02, .50, 500);
+      trace(lower, .02, .50, 500);
+
+      // Three ordered architectural bays on each side. Their spacing
+      // increases towards the foreground, as in a row of arcades.
+      for (const t of [.29, .51, .76]) {
+        const origin = spine(t);
+        const outerT = Math.min(1, t + .13);
+        const top = upper(outerT);
+        const bottom = lower(outerT);
+        for (const end of [top, bottom]) {
+          const dx = end.x - origin.x;
+          const dy = end.y - origin.y;
+          const arch = cubic(
             origin,
-            offset(origin, tangent + side * .17, length * .50),
-            offset(origin, direction + side * .25, length * .91),
-            offset(origin, direction - side * .34, length),
+            { x: origin.x + dx * .72, y: origin.y + dy * .04 },
+            { x: end.x - dx * .10, y: end.y - dy * .56 },
+            end,
           );
-          const birth = .51 * t + .025;
-          trace(leaf, birth, .20, 200);
-
-          if (j > 0) {
-            const twigRoot = leaf(.55);
-            const twigAhead = leaf(.57);
-            const twigAngle = Math.atan2(twigAhead.y - twigRoot.y, twigAhead.x - twigRoot.x);
-            const twigLength = length * .45;
-            const twig = cubic(
-              twigRoot,
-              offset(twigRoot, twigAngle, twigLength * .36),
-              offset(twigRoot, twigAngle + side * .97, twigLength * .8),
-              offset(twigRoot, twigAngle + side * 1.22, twigLength),
-            );
-            trace(twig, birth + .11, .13, 100);
-          }
+          trace(arch, .46 * t + .025, .14, 220);
         }
       }
     }
 
-    // Propagate from the curved paths with an eight-neighbour distance
-    // transform. A high cost keeps the first visible traces fine and
-    // ramified; a lower, delayed cost develops the rest of the picture.
+    // Let the street itself develop from the vanishing point after
+    // the facades begin emerging, without another visible branch.
+    for (let y = Math.round(my); y < h; y++) {
+      const t = (y - my) / Math.max(1, my);
+      const x = Math.round(mx + .025 * w * t);
+      const i = y * w + x;
+      infill[i] = Math.min(infill[i], .44 + .35 * t);
+    }
+
+    // Propagate from the architectural paths with an eight-neighbour
+    // distance transform. The first traces stay fine; a lower, delayed
+    // cost develops the rest of the picture.
     function propagate(field, cost) {
       const diagonal = cost * Math.SQRT2;
       for (let y = 0; y < h; y++) {
@@ -181,8 +176,8 @@
       }
     }
 
-    propagate(branch, .060 / scale);
-    propagate(infill, .0085 / scale);
+    propagate(branch, .045 / scale);
+    propagate(infill, .0080 / scale);
     let last = 0;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -194,13 +189,13 @@
         last = Math.max(last, branch[i]);
       }
     }
-    for (let i = 0; i < branch.length; i++) branch[i] /= last + .065;
+    for (let i = 0; i < branch.length; i++) branch[i] = last > 0 ? .925 * branch[i] / last : 0;
     return branch;
   }
 
   function drawPainting(progress) {
     const data = maskPixels.data;
-    const feather = .045;
+    const feather = .065;
     for (let i = 0; i < arrival.length; i++) {
       data[i * 4 + 3] = Math.round(255 * smooth((progress - arrival[i]) / feather));
     }
@@ -234,7 +229,7 @@
     figure.classList.add('is-drawing');
     let start;
     const pulseDuration = 360;
-    const growthDuration = 1860;
+    const growthDuration = 1580;
     const total = pulseDuration + growthDuration;
     const draw = (now) => {
       if (start === undefined) start = now;

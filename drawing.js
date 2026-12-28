@@ -73,7 +73,7 @@
       branch[i] = Math.min(branch[i], time);
       // The spaces between branches develop later, rather than following
       // the leading edge of a circular wipe.
-      infill[i] = Math.min(infill[i], .38 + time * .44);
+      infill[i] = Math.min(infill[i], .43 + time * .40);
     }
 
     function trace(curve, start, duration, samples) {
@@ -119,12 +119,12 @@
     }
 
     // A continuous tapered volute, with the tangent matching its stem.
-    function scroll(origin, direction, turn, radius) {
+    function scroll(origin, direction, turn, radius, turns = 1.65) {
       const theta = direction - turn * Math.PI / 2;
       const center = offset(origin, theta + Math.PI, radius);
       return (t) => {
-        const r = radius * (.09 + .91 * Math.pow(1 - t, 1.10));
-        return offset(center, theta + turn * Math.PI * 1.75 * t, r);
+        const r = radius * (.065 + .935 * Math.pow(1 - t, 1.05));
+        return offset(center, theta + turn * Math.PI * 2 * turns * t, r);
       };
     }
 
@@ -175,9 +175,9 @@
       for (const vertical of [-1, 1]) {
         const stem = cubic(
           root,
-          { x: .20 * mx, y: vertical * .03 * my },
-          { x: .41 * mx, y: vertical * .82 * my },
-          { x: .82 * mx, y: vertical * .60 * my },
+          { x: .16 * mx, y: vertical * .07 * my },
+          { x: .39 * mx, y: vertical * .96 * my },
+          { x: .77 * mx, y: vertical * .58 * my },
         );
         const delay = vertical === 1 ? .018 : 0;
         localTrace(stem, side, delay, .39, 510);
@@ -185,22 +185,27 @@
         // A pair of rounded ivy leaves at each level, without sharp,
         // irregular offshoots. The outer leaf is a little larger.
         for (const [t, sign, size] of [
-          [.20, vertical, 24],
-          [.43, -vertical, 30],
-          [.69, vertical, 34],
+          [.20, vertical, 22],
+          [.44, -vertical, 27],
+          [.73, vertical, 30],
         ]) {
           growLeaf(stem(t), heading(stem, t) + sign * .95, size * scale, side, delay + .39 * t + .018);
         }
 
-        // Rounded scroll at the end of each main vine.
+        // A generously coiled terminal volute, with more than one revolution.
         const end = stem(1);
-        localTrace(scroll(end, heading(stem, 1), -vertical, 31 * scale),
-          side, delay + .39, .17, 300);
+        localTrace(scroll(end, heading(stem, 1), -vertical, 40 * scale, 1.72),
+          side, delay + .39, .21, 480);
 
-        // A smaller, inward-facing volute between the paired vines.
-        const fork = .54;
-        localTrace(scroll(stem(fork), heading(stem, fork) - vertical * .50, -vertical, 21 * scale),
-          side, delay + .39 * fork + .018, .16, 200);
+        // A second and third scroll alternate directions like the paired
+        // volutes of classical foliage. Each curls in on itself.
+        const inward = .55;
+        localTrace(scroll(stem(inward), heading(stem, inward) - vertical * .56, -vertical, 29 * scale, 1.48),
+          side, delay + .39 * inward + .018, .20, 350);
+
+        const outward = .33;
+        localTrace(scroll(stem(outward), heading(stem, outward) + vertical * .20, vertical, 23 * scale, 1.35),
+          side, delay + .39 * outward + .018, .18, 290);
       }
     }
 
@@ -237,8 +242,8 @@
       }
     }
 
-    propagate(branch, .065 / scale);
-    propagate(infill, .0070 / scale);
+    propagate(branch, .078 / scale);
+    propagate(infill, .0072 / scale);
     let last = 0;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -290,7 +295,7 @@
     figure.classList.add('is-drawing');
     let start;
     const pulseDuration = 360;
-    const growthDuration = 1840;
+    const growthDuration = 1950;
     const total = pulseDuration + growthDuration;
     const draw = (now) => {
       if (start === undefined) start = now;

@@ -56,8 +56,8 @@
     if (ready) figure.dataset.animationState = hasPlayed ? 'complete' : 'ready';
   }
 
-  // A mirrored vegetal frieze: rounded scrolls, tendrils and ivy leaves.
-  // Only original image pixels are revealed by the ornamental field.
+  // One continuous circular ivy spiral, growing outwards from the seed.
+  // The image itself supplies the colours; there is no reflected geometry.
   function buildArrivalField(w, h) {
     const branch = new Float32Array(w * h).fill(Infinity);
     const infill = new Float32Array(w * h).fill(Infinity);
@@ -73,7 +73,7 @@
       branch[i] = Math.min(branch[i], time);
       // The spaces between branches develop later, rather than following
       // the leading edge of a circular wipe.
-      infill[i] = Math.min(infill[i], .43 + time * .40);
+      infill[i] = Math.min(infill[i], .58 + time * .23);
     }
 
     function trace(curve, start, duration, samples) {
@@ -94,17 +94,6 @@
       };
     }
 
-    const root = { x: 0, y: 0 };
-
-    // The local right half of the design is reflected into the left half.
-    // This gives the scrollwork the balance of a classical carved frieze.
-    function localTrace(curve, side, start, duration, samples) {
-      trace((t) => {
-        const p = curve(t);
-        return { x: mx + side * p.x, y: my + p.y };
-      }, start, duration, samples);
-    }
-
     function offset(p, direction, length) {
       return {
         x: p.x + Math.cos(direction) * length,
@@ -113,19 +102,9 @@
     }
 
     function heading(curve, t) {
-      const a = curve(Math.max(0, t - .003));
-      const b = curve(Math.min(1, t + .003));
+      const a = curve(Math.max(0, t - .001));
+      const b = curve(Math.min(1, t + .001));
       return Math.atan2(b.y - a.y, b.x - a.x);
-    }
-
-    // A continuous tapered volute, with the tangent matching its stem.
-    function scroll(origin, direction, turn, radius, turns = 1.65) {
-      const theta = direction - turn * Math.PI / 2;
-      const center = offset(origin, theta + Math.PI, radius);
-      return (t) => {
-        const r = radius * (.065 + .935 * Math.pow(1 - t, 1.05));
-        return offset(center, theta + turn * Math.PI * 2 * turns * t, r);
-      };
     }
 
     // A small stylised, lobed ivy leaf, grown from its petiole to its tip.
@@ -148,15 +127,15 @@
       return inside;
     }
 
-    function growLeaf(origin, direction, length, side, start) {
+    function growLeaf(origin, direction, length, start) {
       const stemLength = length * .35;
       const base = offset(origin, direction, stemLength);
-      localTrace(cubic(
+      trace(cubic(
         origin,
         offset(origin, direction - .23, stemLength * .32),
         offset(base, direction + Math.PI, stemLength * .26),
         base,
-      ), side, start, .045, 72);
+      ), start, .035, 72);
 
       const cos = Math.cos(direction);
       const sin = Math.sin(direction);
@@ -165,48 +144,45 @@
           if (!insideLeaf(x / length, y / length)) continue;
           const px = base.x + x * cos - y * sin;
           const py = base.y + x * sin + y * cos;
-          plant(mx + side * px, my + py, start + .045 + .09 * x / length + .018 * Math.abs(y / length));
+          plant(px, py, start + .035 + .075 * x / length + .015 * Math.abs(y / length));
         }
       }
     }
 
+    // An Archimedean spiral has a constant spacing between successive
+    // turns. Only its radius increases: no mirrored copies or side spirals.
+    const turns = 2.4;
+    const reach = .48 * w;
+    const sweep = 2 * Math.PI * turns;
+    const spiral = (t) => {
+      const radius = reach * t;
+      const theta = sweep * (t - 1);
+      return {
+        x: mx + Math.cos(theta) * radius,
+        y: my + Math.sin(theta) * radius,
+      };
+    };
+
     plant(mx, my, 0);
-    for (const side of [-1, 1]) {
-      for (const vertical of [-1, 1]) {
-        const stem = cubic(
-          root,
-          { x: .16 * mx, y: vertical * .07 * my },
-          { x: .39 * mx, y: vertical * .96 * my },
-          { x: .77 * mx, y: vertical * .58 * my },
-        );
-        const delay = vertical === 1 ? .018 : 0;
-        localTrace(stem, side, delay, .39, 510);
+    trace(spiral, 0, .64, 2800);
 
-        // A pair of rounded ivy leaves at each level, without sharp,
-        // irregular offshoots. The outer leaf is a little larger.
-        for (const [t, sign, size] of [
-          [.20, vertical, 22],
-          [.44, -vertical, 27],
-          [.73, vertical, 30],
-        ]) {
-          growLeaf(stem(t), heading(stem, t) + sign * .95, size * scale, side, delay + .39 * t + .018);
-        }
-
-        // A generously coiled terminal volute, with more than one revolution.
-        const end = stem(1);
-        localTrace(scroll(end, heading(stem, 1), -vertical, 40 * scale, 1.72),
-          side, delay + .39, .21, 480);
-
-        // A second and third scroll alternate directions like the paired
-        // volutes of classical foliage. Each curls in on itself.
-        const inward = .55;
-        localTrace(scroll(stem(inward), heading(stem, inward) - vertical * .56, -vertical, 29 * scale, 1.48),
-          side, delay + .39 * inward + .018, .20, 350);
-
-        const outward = .33;
-        localTrace(scroll(stem(outward), heading(stem, outward) + vertical * .20, vertical, 23 * scale, 1.35),
-          side, delay + .39 * outward + .018, .18, 290);
-      }
+    // Space leaves by distance along the same stem, rather than at equal
+    // angles. They naturally alternate sides without forming mirror axes.
+    let previous = spiral(0);
+    let distance = 0;
+    let leafIndex = 0;
+    for (let n = 1; n <= 2000; n++) {
+      const t = n / 2000;
+      const p = spiral(t);
+      distance += Math.hypot(p.x - previous.x, p.y - previous.y);
+      previous = p;
+      const spacing = (31 + 23 * t) * scale;
+      if (t < .115 || distance < spacing) continue;
+      distance = 0;
+      const side = leafIndex++ % 2 === 0 ? 1 : -1;
+      const length = (9 + 17 * Math.sqrt(t)) * scale;
+      const direction = heading(spiral, t) + side * 1.10;
+      growLeaf(p, direction, length, .64 * t + .012);
     }
 
     // Propagate from the ornamental paths with an eight-neighbour
@@ -242,8 +218,8 @@
       }
     }
 
-    propagate(branch, .078 / scale);
-    propagate(infill, .0072 / scale);
+    propagate(branch, .095 / scale);
+    propagate(infill, .0075 / scale);
     let last = 0;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -295,7 +271,7 @@
     figure.classList.add('is-drawing');
     let start;
     const pulseDuration = 360;
-    const growthDuration = 1950;
+    const growthDuration = 2000;
     const total = pulseDuration + growthDuration;
     const draw = (now) => {
       if (start === undefined) start = now;
